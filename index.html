@@ -206,7 +206,7 @@
       </div>
       <h1>Chrono<em>Code</em></h1>
       <p class="tagline">El agente de IA de código abierto que corre en tu terminal</p>
-      <p class="subtitle">Diseñado para funcionar en cualquier sistema operativo (Android, Windows, macOS, Linux) sin necesidad de una PC potente.</p>
+      <p class="subtitle">Probado en Android con Termux. Trae tu propia API Key y programa desde el celular.</p>
       <div class="hero-cta">
         <a class="btn primary big" href="https://github.com/jesusmoralesrodriguez925-spec/chronocode" target="_blank" rel="noopener">⭐ Dar Star en GitHub</a>
       </div>
@@ -226,30 +226,15 @@
       <div class="steps">
         <div class="os-card">
           <div class="os-head"><span>📱 Termux (Android)</span><button class="copy" type="button">Copiar</button></div>
-          <pre><code>pkg update -y &amp;&amp; pkg install -y python git
-git clone https://github.com/jesusmoralesrodriguez925-spec/chronocode.git
+          <pre><code>pkg update -y &amp;&amp; pkg install -y python git bc
+git clone --depth 1 https://github.com/jesusmoralesrodriguez925-spec/chronocode.git
 cd chronocode
 pip install requests python-dotenv rich prompt_toolkit
+cp .env.example .env
 python chronocode_v2.py</code></pre>
-        </div>
-
-        <div class="os-card">
-          <div class="os-head"><span>🖥️ Windows</span><button class="copy" type="button">Copiar</button></div>
-          <pre><code>git clone https://github.com/jesusmoralesrodriguez925-spec/chronocode.git
-cd chronocode
-pip install requests python-dotenv rich prompt_toolkit
-python chronocode_v2.py</code></pre>
-        </div>
-
-        <div class="os-card">
-          <div class="os-head"><span>💻 macOS / Linux</span><button class="copy" type="button">Copiar</button></div>
-          <pre><code>git clone https://github.com/jesusmoralesrodriguez925-spec/chronocode.git
-cd chronocode
-pip3 install requests python-dotenv rich prompt_toolkit
-python3 chronocode_v2.py</code></pre>
         </div>
       </div>
-      <p class="qs-note">En Windows instala Python desde python.org marcando <code>Add Python to PATH</code>. Al primer inicio, ChronoCode te pide tu API Key.</p>
+      <p class="qs-note">Edita <code>.env</code> y pon tu API Key. Windows, macOS y Linux aún no están probados en esta versión.</p>
     </div>
   </section>
 
