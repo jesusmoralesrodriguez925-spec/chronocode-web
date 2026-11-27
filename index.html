@@ -11,7 +11,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <meta name="description" content="El agente de IA de código abierto que corre en tu terminal. Funciona en Android (Termux), Windows, macOS y Linux. Trae tu propia API Key.">
+  <meta name="description" content="El agente de IA de código abierto que corre en tu terminal. Probado en Android (Termux). Trae tu propia API Key.">
   <style>
     :root {
       --bg: #0a0f0c;
@@ -175,10 +175,10 @@
     }
   </style>
   <title>ChronoCode: agente de IA de código abierto para terminal</title>
-  <meta name="description" content="ChronoCode es un agente de IA de código abierto para tu terminal. Trae tu propia API Key y funciona en Termux, Windows, macOS y Linux.">
+  <meta name="description" content="ChronoCode es un agente de IA de código abierto para tu terminal. Trae tu propia API Key y está probado en Termux (Android).">
   <meta property="og:site_name" content="ChronoCode">
   <meta property="og:title" content="ChronoCode: agente de IA de código abierto para terminal">
-  <meta property="og:description" content="Agente de IA para tu terminal. Trae tu propia API Key y funciona en Termux, Windows, macOS y Linux.">
+  <meta property="og:description" content="Agente de IA para tu terminal. Trae tu propia API Key y está probado en Termux (Android).">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/">
   <link rel="canonical" href="https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/">
@@ -189,7 +189,7 @@
       {"@type": "Organization", "name": "ChronoCode", "url": "https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/", "logo": "https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/favicon-512.png"},
       {"@type": "WebSite", "name": "ChronoCode", "url": "https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/"},
       {"@type": "SoftwareApplication", "name": "ChronoCode", "applicationCategory": "DeveloperApplication",
-       "operatingSystem": "Android, Windows, macOS, Linux",
+       "operatingSystem": "Android",
        "description": "Agente de IA de código abierto para tu terminal. Trae tu propia API Key (BYOK).",
        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
        "url": "https://github.com/jesusmoralesrodriguez925-spec/chronocode"}
@@ -310,12 +310,14 @@ python chronocode_v2.py</code></pre>
     if (img.complete && img.naturalWidth === 0) hide();
   });
 
-  /* ---------- Terminal: simulación del agente en bucle ---------- */
+  /* ---------- Terminal: arranque real de la v2 en bucle ---------- */
   (function () {
     var term = document.getElementById("term");
     var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
-    var CODE = '# Test.py\nprint("¡Hola desde ChronoCode!")';
-
+    var BANNER = '<span class="ok-line">ChronoCode v1.0</span>\n' +
+                 '<span class="dim">&gt;_ agente de IA para tu terminal</span>\n' +
+                 '<span class="dim">Proveedores: Groq &gt; Gemini</span>\n\n' +
+                 '<span class="dim">Escribe / para ver los comandos.</span>\n\n';
     var out = "";
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -343,56 +345,28 @@ python chronocode_v2.py</code></pre>
 
     async function escena() {
       out = "";
-      // 1. $ chronocode (se escribe y se presiona Enter)
       await typeText('<span class="dim">$ </span>', "chronocode", "");
       await wait(400);
-      // 2. El agente responde directamente, sin banner
-      out += '<span class="ask">ChronoCode:</span> ¡Listo! Escribe tu petición.\n\n';
+      out += BANNER;
       draw(false);
-      await wait(700);
-      // 3. > Crea un archivo Test.py
-      await typeText('<span class="dim">&gt; </span>', "Crea un archivo Test.py", "ask");
-      await wait(400);
-      // 4. Respuesta de golpe
-      out += '<span class="ask">ChronoCode:</span> ¡Por supuesto! Creando el archivo...\n\n';
+      await wait(1000);
+      await typeText('<span class="dim">&gt; </span>', "/help", "ask");
+      await wait(300);
+      out += '<span class="ask">Comandos: /help, /clear, /exit</span>\n\n';
       draw(false);
-      await wait(500);
-      // 5. Código escrito en tiempo real
-      var i = 0;
-      await new Promise(function (resolve) {
-        (function tick() {
-          if (i < CODE.length) {
-            i++;
-            term.innerHTML = out + '<span class="ask">' + esc(CODE.slice(0, i)) + '</span><span class="cursor"></span>';
-            setTimeout(tick, 30 + Math.random() * 40);
-          } else {
-            out += '<span class="ask">' + esc(CODE) + '</span>\n\n';
-            resolve();
-          }
-        })();
-      });
-      await wait(400);
-      // 6. Confirmación: aparece de golpe y la "s" se escribe
-      out += '<span class="ask">¿Guardar en Test.py? [s/N]: </span>';
-      draw(true);
-      await wait(600);
-      await typeText("", "s", "ask");
-      out = out.replace(/\n$/, "");
-      out += '\n<span class="ok-line">✔ Guardado: Test.py</span>\n';
+      await wait(1000);
+      await typeText('<span class="dim">&gt; </span>', "¿Qué es una lista en Python?", "ask");
+      await wait(300);
+      out += '<span class="ok-line">ChronoCode:</span> Una lista es una colección ordenada y mutable, por ejemplo <span class="ask">[1, 2, 3]</span>.\n';
       draw(false);
-      // 7. Pausa y reinicio
-      await wait(3000);
+      await wait(3500);
     }
 
     async function loop() {
       if (reduce) {
-        out = '<span class="dim">$ </span>chronocode\n' +
-              '<span class="ask">ChronoCode:</span> ¡Listo! Escribe tu petición.\n\n' +
-              '<span class="dim">&gt; </span>Crea un archivo Test.py\n' +
-              '<span class="ask">ChronoCode:</span> ¡Por supuesto! Creando el archivo...\n\n' +
-              '<span class="ask">' + esc(CODE) + '</span>\n\n' +
-              '<span class="ask">¿Guardar en Test.py? [s/N]: s</span>\n' +
-              '<span class="ok-line">✔ Guardado: Test.py</span>\n';
+        out = '<span class="dim">$ </span>chronocode\n' + BANNER +
+              '<span class="dim">&gt; </span>/help\n' +
+              '<span class="ask">Comandos: /help, /clear, /exit</span>\n';
         draw(false);
         return;
       }
