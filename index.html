@@ -290,7 +290,56 @@ python chronocode.py</code></pre>
     </div>
   </section>
 
-  <footer>
+  
+<section id="novedades"><div class="container">
+  <h2 class="section-title">Novedades de la versión 2.0</h2>
+  <div class="grid">
+    <div class="card"><div class="icon">[↻]</div><h3>Autocorrección</h3><p>Si una prueba falla, corrige el código y vuelve a probar (hasta 3 intentos).</p></div>
+    <div class="card"><div class="icon">[◫]</div><h3>Mapa del proyecto</h3><p>Conoce las clases y funciones de tu proyecto para responder sin leer todo.</p></div>
+    <div class="card"><div class="icon">[★]</div><h3>Skills propios</h3><p>Enseña tu forma de trabajar con archivos de texto que el agente carga cuando hace falta.</p></div>
+    <div class="card"><div class="icon">[⌂]</div><h3>Servidor local</h3><p>Mira tu página en el navegador del teléfono, solo en localhost.</p></div>
+  </div>
+</div></section>
+
+<section id="enlaces"><div class="container">
+  <h2 class="section-title">Enlaces importantes</h2>
+  <div class="card" style="text-align:left">
+    <ul style="line-height:2">
+      <li><a href="https://github.com/jesusmoralesrodriguez925-spec/chronocode" target="_blank" rel="noopener">Repositorio de ChronoCode</a></li>
+      <li><a href="https://x.com/chronocodedv" target="_blank" rel="noopener">X: @chronocodedv</a></li>
+      <li><a href="https://t.me/chronocode_dv" target="_blank" rel="noopener">Canal de Telegram</a></li>
+      <li><a href="https://github.com/jesusmoralesrodriguez925-spec/chronocode/issues" target="_blank" rel="noopener">Reportar un problema</a></li>
+    </ul>
+    <p><strong>Políticas</strong></p>
+    <ul style="line-height:2">
+      <li><a href="legal/politica-consumidor.html" target="_blank" rel="noopener">Política del consumidor</a></li>
+      <li><a href="legal/politica-privacidad.html" target="_blank" rel="noopener">Política de privacidad</a></li>
+      <li><a href="legal/terminos-uso.html" target="_blank" rel="noopener">Términos de uso</a></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="donar"><div class="container">
+  <h2 class="section-title">Donaciones</h2>
+  <p class="section-sub">ChronoCode es gratis y seguirá siéndolo. Si te ayuda, puedes apoyar su desarrollo con una donación voluntaria.</p>
+  <div class="card" style="text-align:left">
+    <p><strong>Red:</strong> BNB Smart Chain (BEP20)</p>
+    <p><strong>Dirección pública:</strong> <code id="dir-donar">0xe10D30B2914B49d28C8a4BE47e10D9FF61dbeE83</code></p>
+    <button type="button" class="copy" onclick="copiarDireccion()">Copiar dirección</button>
+    <span id="copiado" style="margin-left:8px"></span>
+    <p style="margin-top:14px;color:#facc15">⚠️ Envía solo USDT por la red BEP20. Otras redes pueden provocar la pérdida de los fondos. Nunca te pediremos claves privadas ni frases de recuperación.</p>
+  </div>
+</div></section>
+<script>
+function copiarDireccion(){
+  var t = document.getElementById("dir-donar").textContent;
+  navigator.clipboard.writeText(t).then(function(){
+    document.getElementById("copiado").textContent = "Copiado";
+  });
+}
+</script>
+
+<footer>
     <div class="container">
       <div class="footer-social">
         <a href="https://x.com/chronocodedv" target="_blank" rel="noopener" aria-label="X (Twitter)">          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" role="img" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
