@@ -173,7 +173,9 @@
       50% { transform: translateY(-15px); }
       100% { transform: translateY(0px); }
     }
-  </style>
+  .addr{display:block;word-break:break-all;overflow-wrap:anywhere;white-space:normal;background:#0a0f0c;border:1px solid #1f3a2a;border-radius:8px;padding:12px 14px;margin:10px 0;color:#22c55e;font-size:0.92rem;line-height:1.5}
+.bad-line{color:#ef4444;font-weight:700}
+</style>
   <title>ChronoCode: agente de IA de código abierto para terminal</title>
   <meta name="description" content="ChronoCode es un agente de IA de código abierto para tu terminal. Trae tu propia API Key y está probado en Termux (Android).">
   <meta property="og:site_name" content="ChronoCode">
@@ -294,11 +296,12 @@ python chronocode.py</code></pre>
 <section id="novedades"><div class="container">
   <h2 class="section-title">Novedades de la versión 2.0</h2>
   <div class="grid">
-    <div class="card"><div class="icon">[↻]</div><h3>Autocorrección</h3><p>Si una prueba falla, corrige el código y vuelve a probar (hasta 3 intentos).</p></div>
-    <div class="card"><div class="icon">[◫]</div><h3>Mapa del proyecto</h3><p>Conoce las clases y funciones de tu proyecto para responder sin leer todo.</p></div>
-    <div class="card"><div class="icon">[★]</div><h3>Skills propios</h3><p>Enseña tu forma de trabajar con archivos de texto que el agente carga cuando hace falta.</p></div>
-    <div class="card"><div class="icon">[⌂]</div><h3>Servidor local</h3><p>Mira tu página en el navegador del teléfono, solo en localhost.</p></div>
+    <div class="card"><div class="icon">[↻]</div><h3>Autocorrección</h3><p>Si una prueba o un comando falla, corrige el código y vuelve a probar (hasta 3 intentos).</p></div>
+    <div class="card"><div class="icon">[✓]</div><h3>Verificación visible</h3><p>Cada archivo guardado se revisa en pantalla: ✓ si está bien, ✗ si tiene un error.</p></div>
+    <div class="card"><div class="icon">[⇄]</div><h3>Servicios MCP</h3><p>Conecta servicios con un comando: sin cuenta, con código de dispositivo o con token. Se usan con @.</p></div>
     <div class="card"><div class="icon">[⚿]</div><h3>Claves seguras</h3><p>Añade o borra tu API Key con /key. Se guarda en tu .env local, nunca en la web.</p></div>
+    <div class="card"><div class="icon">[◫]</div><h3>Mapa del proyecto</h3><p>Conoce las clases y funciones de tu proyecto y se actualiza al cambiar archivos.</p></div>
+    <div class="card"><div class="icon">[★]</div><h3>Skills y servidor local</h3><p>Enseña tu forma de trabajar con skills, y mira tu página en el navegador con /servir.</p></div>
   </div>
 </div></section>
 
@@ -325,7 +328,7 @@ python chronocode.py</code></pre>
   <p class="section-sub">ChronoCode es gratis y seguirá siéndolo. Si te ayuda, puedes apoyar su desarrollo con una donación voluntaria.</p>
   <div class="card" style="text-align:left">
     <p><strong>Red:</strong> BNB Smart Chain (BEP20)</p>
-    <p><strong>Dirección pública:</strong> <code id="dir-donar">0xe10D30B2914B49d28C8a4BE47e10D9FF61dbeE83</code></p>
+    <p><strong>Dirección pública:</strong> <code id="dir-donar" class="addr">0xe10D30B2914B49d28C8a4BE47e10D9FF61dbeE83</code></p>
     <button type="button" class="copy" onclick="copiarDireccion()">Copiar dirección</button>
     <span id="copiado" style="margin-left:8px"></span>
     <p style="margin-top:14px;color:#facc15">⚠️ Envía solo USDT por la red BEP20. Otras redes pueden provocar la pérdida de los fondos. Nunca te pediremos claves privadas ni frases de recuperación.</p>
@@ -366,72 +369,79 @@ function copiarDireccion(){
     if (img.complete && img.naturalWidth === 0) hide();
   });
 
-  /* ---------- Terminal: arranque real de la v2 en bucle ---------- */
+  /* ---------- Terminal: simulación de ChronoCode ---------- */
   (function () {
     var term = document.getElementById("term");
-    var esc = function (s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
-    var BANNER = '<span class="ok-line">ChronoCode v1.0</span>\n' +
-                 '<span class="dim">&gt;_ agente de IA para tu terminal</span>\n' +
-                 '<span class="dim">Proveedores: Groq &gt; Gemini</span>\n\n' +
-                 '<span class="dim">Escribe / para ver los comandos.</span>\n\n';
+    if (!term) return;
+    var esc = function (t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+    var D = '<span class="dim">', OK = '<span class="ok-line">', BAD = '<span class="bad-line">', A = '<span class="ask">', E = '</span>';
+    var BANNER = OK + 'ChronoCode v2.0' + E + '\n' +
+                 D + '>_ agente de IA para tu terminal' + E + '\n' +
+                 D + 'Proveedores: Gemini > Groq' + E + '\n\n' +
+                 D + 'Escribe / para ver los comandos.' + E + '\n\n';
+    var escena = [
+      { k: "prompt", t: "chronocode" },
+      { k: "pausa", ms: 500 },
+      { k: "banner" },
+      { k: "pausa", ms: 900 },
+      { k: "usuario", t: "/mcp iniciar github" },
+      { k: "linea", h: OK + "  ✓ github en marcha" + E + D + "  · 45 herramientas" + E },
+      { k: "pausa", ms: 800 },
+      { k: "usuario", t: "@github ¿cuáles son mis repos?" },
+      { k: "linea", h: D + "  → mcp__github__search_repositories" + E },
+      { k: "pausa", ms: 900 },
+      { k: "bot", t: "Tienes 2 repositorios públicos: chronocode y chronocode-web." },
+      { k: "pausa", ms: 1400 },
+      { k: "usuario", t: "crea roto.py con un error a propósito y luego corrígelo" },
+      { k: "linea", h: D + "  → Write" + E },
+      { k: "linea", h: BAD + "  ✗ Verificación de sintaxis: FALLA" + E },
+      { k: "linea", h: D + "  → Edit" + E },
+      { k: "linea", h: OK + "  ✓ Verificación de sintaxis: OK" + E },
+      { k: "pausa", ms: 1800 }
+    ];
     var out = "";
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function draw(cursor) {
-      term.innerHTML = out + (cursor ? '<span class="cursor"></span>' : "");
-    }
-    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-
-    function typeText(prefixHtml, text, cls) {
+    function pintar(cursor) { term.innerHTML = out + (cursor ? '<span class="cursor"></span>' : ""); }
+    function espera(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    function escribir(prefijo, texto, clase) {
       return new Promise(function (resolve) {
         var i = 0;
-        (function tick() {
-          if (i < text.length) {
+        (function paso() {
+          if (i < texto.length) {
             i++;
-            var shown = esc(text.slice(0, i));
-            term.innerHTML = out + prefixHtml + '<span class="' + cls + '">' + shown + '</span><span class="cursor"></span>';
-            setTimeout(tick, 35 + Math.random() * 55);
+            term.innerHTML = out + prefijo + '<span class="' + clase + '">' + esc(texto.slice(0, i)) + '</span><span class="cursor"></span>';
+            setTimeout(paso, 30 + Math.random() * 45);
           } else {
-            out += prefixHtml + '<span class="' + cls + '">' + esc(text) + '</span>\n';
+            out += prefijo + '<span class="' + clase + '">' + esc(texto) + '</span>\n';
             resolve();
           }
         })();
       });
     }
-
-    async function escena() {
+    async function correr() {
       out = "";
-      await typeText('<span class="dim">$ </span>', "chronocode", "");
-      await wait(400);
-      out += BANNER;
-      draw(false);
-      await wait(1000);
-      await typeText('<span class="dim">&gt; </span>', "/help", "ask");
-      await wait(300);
-      out += '<span class="ask">Comandos: /help, /clear, /exit</span>\n\n';
-      draw(false);
-      await wait(1000);
-      await typeText('<span class="dim">&gt; </span>', "¿Qué es una lista en Python?", "ask");
-      await wait(300);
-      out += '<span class="ok-line">ChronoCode:</span> Una lista es una colección ordenada y mutable, por ejemplo <span class="ask">[1, 2, 3]</span>.\n';
-      draw(false);
-      await wait(3500);
-    }
-
-    async function loop() {
-      if (reduce) {
-        out = '<span class="dim">$ </span>chronocode\n' + BANNER +
-              '<span class="dim">&gt; </span>/help\n' +
-              '<span class="ask">Comandos: /help, /clear, /exit</span>\n';
-        draw(false);
-        return;
+      for (var n = 0; n < escena.length; n++) {
+        var e = escena[n];
+        if (e.k === "pausa") { await espera(e.ms); }
+        else if (e.k === "prompt") { await escribir(D + "$ " + E, e.t, "ask"); }
+        else if (e.k === "banner") { out += BANNER; pintar(false); }
+        else if (e.k === "usuario") { await escribir(D + "> " + E, e.t, "ask"); }
+        else if (e.k === "bot") { await escribir(OK + "ChronoCode:" + E + " ", e.t, "dim"); }
+        else if (e.k === "linea") { out += e.h + "\n"; pintar(false); await espera(350); }
       }
-      while (true) { await escena(); }
+      await espera(2500);
+      out = "";
+      correr();
     }
-    loop();
+    if (reduce) {
+      out = D + "$ " + E + "chronocode\n" + BANNER + D + "> " + E + "/mcp iniciar github\n" + OK + "  ✓ github en marcha" + E + "\n";
+      pintar(false);
+    } else {
+      correr();
+    }
   })();
 
-  /* ---------- Botones Copiar ---------- */
+/* ---------- Botones Copiar ---------- */
   document.querySelectorAll(".os-card").forEach(function (card) {
     var btn = card.querySelector(".copy");
     var code = card.querySelector("code");
