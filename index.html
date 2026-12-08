@@ -125,10 +125,13 @@
 
   .enlaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
   .enlaces a {
-    display: block; background: var(--superficie); border: 1px solid var(--borde);
+    display: flex; align-items: center; gap: 14px; background: var(--superficie); border: 1px solid var(--borde);
     border-radius: 10px; padding: 16px 18px; color: var(--texto);
   }
   .enlaces a:hover { border-color: var(--verde); text-decoration: none; }
+  .ico { flex: 0 0 40px; height: 40px; border-radius: 10px; background: #0c2416; border: 1px solid var(--borde); display: grid; place-items: center; color: var(--verde); }
+  .ico img { width: 22px; height: 22px; }
+  .enlaces strong { display: block; font-weight: 600; }
   .enlaces small { display: block; color: var(--apagado); margin-top: 4px; }
 
   .donar .caja {
@@ -166,12 +169,6 @@
 <header class="top">
   <div class="container">
     <a class="marca" href="#inicio"><img src="assets/chronocode.png" alt="" width="28" height="28"> ChronoCode</a>
-    <nav>
-      <a href="#caracteristicas">Funciones</a>
-      <a href="#instalacion">Instalación</a>
-      <a href="#enlaces">Enlaces</a>
-      <a href="#donar">Donar</a>
-    </nav>
   </div>
 </header>
 
@@ -180,7 +177,6 @@
   <div class="hero">
     <div class="container">
       <div>
-        <span class="etiqueta">Código abierto · MIT · Termux (Android)</span>
         <h1>Programa desde tu teléfono con un <span>agente de IA</span></h1>
         <p class="lead">ChronoCode lee tu proyecto, crea y edita archivos, ejecuta pruebas y te pide confirmación antes de cada cambio. Gratis, con tu propia API Key y sin cuentas.</p>
         <div class="acciones">
@@ -246,14 +242,14 @@ ejecuta las pruebas y, si fallan, corrige el código
       <h2>Enlaces importantes</h2>
       <p class="subtitulo">Código, comunidad y políticas.</p>
       <div class="enlaces">
-        <a href="https://github.com/jesusmoralesrodriguez925-spec/chronocode" target="_blank" rel="noopener">Repositorio<small>Código fuente en GitHub</small></a>
-        <a href="https://t.me/chronocode_dv" target="_blank" rel="noopener">Telegram<small>Novedades y anuncios</small></a>
-        <a href="https://x.com/chronocodedv" target="_blank" rel="noopener">X<small>@chronocodedv</small></a>
-        <a href="https://github.com/jesusmoralesrodriguez925-spec/chronocode/issues" target="_blank" rel="noopener">Reportar un problema<small>Issues en GitHub</small></a>
-        <a href="legal/politica-consumidor.html" target="_blank" rel="noopener">Política del consumidor<small>Se abre en una pestaña nueva</small></a>
-        <a href="legal/politica-privacidad.html" target="_blank" rel="noopener">Política de privacidad<small>Se abre en una pestaña nueva</small></a>
-        <a href="legal/terminos-uso.html" target="_blank" rel="noopener">Términos de uso<small>Se abre en una pestaña nueva</small></a>
-      </div>
+<a href="https://github.com/jesusmoralesrodriguez925-spec/chronocode" target="_blank" rel="noopener"><span class="ico"><img src="https://cdn.simpleicons.org/github/FFFFFF" alt=""></span><span><strong>Repositorio</strong><small>Código fuente en GitHub</small></span></a>
+<a href="https://t.me/chronocode_dv" target="_blank" rel="noopener"><span class="ico"><img src="https://cdn.simpleicons.org/telegram/26A5E4" alt=""></span><span><strong>Telegram</strong><small>Novedades y anuncios</small></span></a>
+<a href="https://x.com/chronocodedv" target="_blank" rel="noopener"><span class="ico"><img src="https://cdn.simpleicons.org/x/FFFFFF" alt=""></span><span><strong>X</strong><small>@chronocodedv</small></span></a>
+<a href="https://github.com/jesusmoralesrodriguez925-spec/chronocode/issues" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><span><strong>Reportar un problema</strong><small>Issues en GitHub</small></span></a>
+<a href="legal/politica-consumidor.html" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span><strong>Política del consumidor</strong><small>Se abre en una pestaña nueva</small></span></a>
+<a href="legal/politica-privacidad.html" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span><strong>Política de privacidad</strong><small>Se abre en una pestaña nueva</small></span></a>
+<a href="legal/terminos-uso.html" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span><span><strong>Términos de uso</strong><small>Se abre en una pestaña nueva</small></span></a>
+</div>
     </div>
   </section>
 
