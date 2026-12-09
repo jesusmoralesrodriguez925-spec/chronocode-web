@@ -163,6 +163,18 @@
     nav a { margin-left: 12px; font-size: 0.85rem; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .evidencias table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 20px 0; }
+  .evidencias th, .evidencias td { border-bottom: 1px solid var(--borde); padding: 10px 8px; text-align: left; vertical-align: top; }
+  .evidencias th { color: var(--verde-suave); font-weight: 600; }
+  .evidencias td.si { color: var(--verde); font-weight: 600; }
+  .evidencias td.no { color: #fbbf24; font-weight: 600; }
+  .evidencias .nota { color: var(--apagado); font-size: 0.9rem; }
+  .evidencias .caja { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 22px; margin-top: 18px; }
+  .evidencias .caja h3 { margin: 0 0 8px; font-size: 1.05rem; }
+  .evidencias .caja ul { margin: 0; padding-left: 20px; color: var(--apagado); }
+  .evidencias .caja li { margin-bottom: 6px; }
+  .scroll { overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -238,7 +250,52 @@ ejecuta las pruebas y, si fallan, corrige el código
     </div>
   </section>
 
-  <section id="enlaces">
+  <section id="evidencias" class="evidencias">
+  <div class="container">
+    <h2>Qué tan bueno es ChronoCode</h2>
+    <p class="subtitulo">Seis tareas reales, medidas a mano en un teléfono Android con Termux, con Gemini como proveedor. Cada resultado se comprobó fuera del agente.</p>
+
+    <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>#</th><th>Tarea</th><th>¿Quedó bien?</th><th>Tiempo</th><th>Confirmaciones</th><th>Notas</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Crear index.html con título y botón</td><td class="si">Sí</td><td>27 s</td><td>1</td><td class="nota">Respondió a la primera</td></tr>
+        <tr><td>2</td><td>Corregir error de sintaxis en calc.py</td><td class="si">Sí</td><td>18 s</td><td>1</td><td class="nota">Verificación automática en verde</td></tr>
+        <tr><td>3</td><td>Renombrar precio a total en 2 archivos</td><td class="si">Sí</td><td>60 s</td><td>2</td><td class="nota">Corte de red antes de la verificación final; resultado comprobado a mano</td></tr>
+        <tr><td>4a</td><td>Ejecutar pruebas y corregir operaciones.py</td><td class="no">No</td><td>25 s</td><td>0</td><td class="nota">Corte de red al inicio (primer intento)</td></tr>
+        <tr><td>4b</td><td>Repetición de la tarea 4</td><td class="si">Sí</td><td>19 s</td><td>1</td><td class="nota">Corrigió operaciones.py; las pruebas pasan</td></tr>
+        <tr><td>5</td><td>Decir dónde está la función calcular()</td><td class="si">Sí</td><td>7 s</td><td>0</td><td class="nota">Respondió con el mapa del proyecto</td></tr>
+        <tr><td>6</td><td>/rewind 1 y comprobar que vuelven los archivos</td><td class="si">Sí</td><td>12 s</td><td>1</td><td class="nota">Probado en la misma sesión</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div class="caja">
+      <h3>Cómo se midió</h3>
+      <ul>
+        <li>Una persona, un teléfono Android con Termux, un día, con Gemini como proveedor.</li>
+        <li>Seis tareas fijas, con un criterio de éxito comprobado fuera del agente.</li>
+        <li>El tiempo se mide desde que se envía la petición hasta la respuesta final.</li>
+      </ul>
+    </div>
+
+    <div class="caja">
+      <h3>Límites</h3>
+      <ul>
+        <li>La conexión móvil cortó dos intentos (tareas 3 y 4a). Se anotan tal cual.</li>
+        <li>Son mediciones de una sola persona y un solo día. No es un estudio estadístico.</li>
+        <li>No se midió costo, ni otros proveedores de IA.</li>
+        <li>/rewind deshace los cambios de la sesión actual, no los de sesiones anteriores.</li>
+      </ul>
+    </div>
+
+    <p style="margin-top:18px"><a href="https://github.com/jesusmoralesrodriguez925-spec/chronocode/tree/main/banco" target="_blank" rel="noopener">Ver el banco de pruebas y repetir la medición →</a></p>
+  </div>
+</section>
+
+<section id="enlaces">
     <div class="container">
       <h2>Enlaces importantes</h2>
       <p class="subtitulo">Código, comunidad y políticas.</p>
