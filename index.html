@@ -187,13 +187,38 @@
   .acordeon .cuerpo p { margin: 0 0 10px; }
   .acordeon code { background: #06090a; border: 1px solid var(--borde); border-radius: 6px; padding: 1px 6px; color: var(--verde-suave); font-size: 0.9rem; }
   .acordeon .limite { color: #fbbf24; font-size: 0.92rem; }
+
+  .top .container { height: 72px; }
+  .marca { font-size: 1.4rem; gap: 12px; }
+  .marca img { width: 42px; height: 42px; border-radius: 0; }
+  .marca-nombre { letter-spacing: -0.01em; }
+  .term {
+    background: #06090a; border: 1px solid var(--borde); border-radius: 14px;
+    padding: 18px 18px 22px; font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.82rem; line-height: 1.6; color: var(--verde-suave); min-height: 320px;
+    box-shadow: 0 0 40px rgba(34, 197, 94, 0.08); white-space: pre-wrap; word-break: break-word;
+  }
+  .term .ask { color: #e2e8f0; }
+  .term .dim { color: #64748b; }
+  .term .code { color: #cbd5e1; }
+  .term .ok { color: var(--verde); }
+  .term .txt { color: var(--texto); }
+  .term .cur { display: inline-block; width: 8px; height: 1em; background: var(--verde); vertical-align: -2px; animation: parpadeo 1s steps(1) infinite; }
+  @keyframes parpadeo { 50% { opacity: 0; } }
+  .estrella-bloque { padding-top: 0; }
+  .caja-estrella {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px;
+    padding: 22px 26px; max-width: 760px;
+  }
+  .caja-estrella p { margin: 6px 0 0; color: var(--apagado); font-size: 0.95rem; }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="container">
-    <a class="marca" href="#inicio"><img src="assets/chronocode.png" alt="" width="28" height="28"> ChronoCode</a>
+    <a class="marca" href="#inicio"><img src="assets/chronocode-sin-fondo.png" alt="" width="42" height="42"> <span class="marca-nombre">ChronoCode</span></a>
   </div>
 </header>
 
@@ -206,13 +231,9 @@
         <p class="lead">ChronoCode lee tu proyecto, crea y edita archivos, ejecuta pruebas y te pide confirmación antes de cada cambio. Gratis, con tu propia API Key y sin cuentas.</p>
         <div class="acciones">
           <a class="btn btn-primario" href="#instalacion">Instalar en Termux</a>
-          <a class="btn btn-secundario" href="https://github.com/jesusmoralesrodriguez925-spec/chronocode" target="_blank" rel="noopener">Ver el código</a>
         </div>
       </div>
-      <figure class="foto">
-        <img src="assets/chronocode.png" alt="Logo de ChronoCode, agente de programación para Termux" width="420" height="420">
-        <p>ChronoCode: un agente de terminal para tu bolsillo.</p>
-      </figure>
+      <div class="term" id="term" role="img" aria-label="Demostración de ChronoCode en Termux"></div>
     </div>
   </div>
 
@@ -342,7 +363,16 @@ ejecuta las pruebas y, si fallan, corrige el código
         <p class="advertencia">⚠️ Envía únicamente USDT por la red BEP20. Otras redes pueden provocar la pérdida de los fondos. Nunca te pediremos claves privadas ni frases de recuperación.</p>
       </div>
     </div>
-  </section>
+    <div class="container estrella-bloque">
+    <div class="caja-estrella">
+      <div>
+        <strong>¿Te sirve ChronoCode?</strong>
+        <p>Una estrella en GitHub ayuda a que más personas lo encuentren.</p>
+      </div>
+      <a class="btn btn-primario" href="https://github.com/jesusmoralesrodriguez925-spec/chronocode" target="_blank" rel="noopener">★ Dar una estrella</a>
+    </div>
+  </div>
+</section>
 
 </main>
 
@@ -368,5 +398,55 @@ function copiarDireccion() {
 }
 </script>
 
+<script>
+(function () {
+  var el = document.getElementById("term");
+  if (!el) return;
+  var guion = [
+    ["tipo", "> ", "crea index.html con un título y un botón", "ask"],
+    ["linea", "  → Write", "dim"],
+    ["linea", "  Escribir: index.html", "dim"],
+    ["linea", "  1  <title>Prueba</title>", "code"],
+    ["linea", "  2  <button>Pulsame</button>", "code"],
+    ["linea", "¿Guardar index.html? [s/N]: s", "ask"],
+    ["linea", "  ✓ Verificación de sintaxis: OK", "ok"],
+    ["linea", "ChronoCode: he creado index.html con el título «Prueba» y un botón «Pulsame».", "txt"]
+  ];
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  var out = "";
+  if (reduce) {
+    guion.forEach(function (s) { out += '<span class="' + (s[0] === "tipo" ? s[3] : s[2]) + '">' + esc(s[0] === "tipo" ? s[1] + s[2] : s[1]) + "</span>\n"; });
+    el.innerHTML = out;
+    return;
+  }
+  var i = 0;
+  function paso() {
+    if (i >= guion.length) {
+      setTimeout(function () { out = ""; i = 0; paso(); }, 4000);
+      return;
+    }
+    var s = guion[i++];
+    if (s[0] === "tipo") {
+      var texto = s[2], k = 0;
+      (function letra() {
+        if (k <= texto.length) {
+          el.innerHTML = out + '<span class="' + s[3] + '">' + esc(s[1] + texto.slice(0, k)) + '</span><span class="cur"></span>';
+          k++;
+          setTimeout(letra, 35);
+        } else {
+          out += '<span class="' + s[3] + '">' + esc(s[1] + texto) + "</span>\n";
+          setTimeout(paso, 500);
+        }
+      })();
+    } else {
+      out += '<span class="' + s[2] + '">' + esc(s[1]) + "</span>\n";
+      el.innerHTML = out + '<span class="cur"></span>';
+      setTimeout(paso, 600);
+    }
+  }
+  paso();
+})();
+</script>
 </body>
 </html>
