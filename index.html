@@ -274,6 +274,8 @@
     content: attr(data-nombre); color: var(--apagado); font-size: 0.88rem;
     font-weight: 600; text-align: center;
   }
+
+  .grid-proveedores .tile img.ancha { width: 76%; height: auto; }
 </style>
 </head>
 <body>
@@ -414,16 +416,16 @@ ejecuta las pruebas y, si fallan, corrige el código
     <p class="subtitulo">Usa la API Key de cualquiera de estos proveedores. Gemini y Groq están probados.</p>
     <div class="grid-proveedores">
       <div class="tile" data-nombre="Gemini" title="Gemini"><img src="https://cdn.simpleicons.org/googlegemini" alt="Gemini" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
-      <div class="tile" data-nombre="Groq" title="Groq"><img src="https://cdn.simpleicons.org/groq" alt="Groq" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="Groq" title="Groq"><img src="assets/proveedores/groq.png" alt="Groq" loading="lazy" class="ancha"></div>
       <div class="tile" data-nombre="OpenRouter" title="OpenRouter"><img src="https://cdn.simpleicons.org/openrouter" alt="OpenRouter" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
-      <div class="tile" data-nombre="OpenAI" title="OpenAI"><img src="https://cdn.simpleicons.org/openai" alt="OpenAI" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="OpenAI" title="OpenAI"><img src="assets/proveedores/openai.png" alt="OpenAI" loading="lazy"></div>
       <div class="tile" data-nombre="DeepSeek" title="DeepSeek"><img src="https://cdn.simpleicons.org/deepseek" alt="DeepSeek" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
       <div class="tile" data-nombre="Mistral AI" title="Mistral AI"><img src="https://cdn.simpleicons.org/mistralai" alt="Mistral AI" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
       <div class="tile" data-nombre="Perplexity" title="Perplexity"><img src="https://cdn.simpleicons.org/perplexity" alt="Perplexity" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
-      <div class="tile sin-logo" data-nombre="Grok (xAI)" title="Grok (xAI)"></div>
+      <div class="tile" data-nombre="Grok (xAI)" title="Grok (xAI)"><img src="assets/proveedores/xai.png" alt="Grok (xAI)" loading="lazy"></div>
       <div class="tile" data-nombre="Hugging Face" title="Hugging Face"><img src="https://cdn.simpleicons.org/huggingface" alt="Hugging Face" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
       <div class="tile" data-nombre="Meta AI" title="Meta AI"><img src="https://cdn.simpleicons.org/meta" alt="Meta AI" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
-      <div class="tile" data-nombre="Anthropic" title="Anthropic"><img src="https://cdn.simpleicons.org/anthropic" alt="Anthropic" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="Anthropic" title="Anthropic"><img src="assets/proveedores/anthropic.png" alt="Anthropic" loading="lazy"></div>
     </div>
   </div>
 </section>
