@@ -250,6 +250,30 @@
     padding: 10px 18px; border-radius: 8px; font-weight: 600; text-decoration: none;
   }
   .btn-banco:hover { background: var(--superficie); text-decoration: none; }
+
+  .estrella-acciones { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .btn-contribuir {
+    display: inline-block; border: 1px solid var(--verde); color: var(--verde);
+    padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none;
+  }
+  .btn-contribuir:hover { background: var(--superficie); text-decoration: none; }
+  .proveedores-sec { padding: 56px 0; border-top: 1px solid var(--borde); }
+  .grid-proveedores {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    border-top: 1px solid var(--borde); border-left: 1px solid var(--borde);
+    max-width: 920px; margin-top: 24px;
+  }
+  .grid-proveedores .tile {
+    aspect-ratio: 1 / 1; display: grid; place-items: center; padding: 18px;
+    border-right: 1px solid var(--borde); border-bottom: 1px solid var(--borde);
+    background: var(--superficie); transition: background 0.2s ease;
+  }
+  .grid-proveedores .tile:hover { background: #0c2416; }
+  .grid-proveedores .tile img { width: 48px; height: 48px; object-fit: contain; }
+  .grid-proveedores .tile.sin-logo::after {
+    content: attr(data-nombre); color: var(--apagado); font-size: 0.88rem;
+    font-weight: 600; text-align: center;
+  }
 </style>
 </head>
 <body>
@@ -384,6 +408,26 @@ ejecuta las pruebas y, si fallan, corrige el código
     </div>
   </section>
 
+<section id="proveedores" class="proveedores-sec">
+  <div class="container">
+    <h2>Proveedores soportados</h2>
+    <p class="subtitulo">Usa la API Key de cualquiera de estos proveedores. Gemini y Groq están probados.</p>
+    <div class="grid-proveedores">
+      <div class="tile" data-nombre="Gemini" title="Gemini"><img src="https://cdn.simpleicons.org/googlegemini" alt="Gemini" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="Groq" title="Groq"><img src="https://cdn.simpleicons.org/groq" alt="Groq" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="OpenRouter" title="OpenRouter"><img src="https://cdn.simpleicons.org/openrouter" alt="OpenRouter" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="OpenAI" title="OpenAI"><img src="https://cdn.simpleicons.org/openai" alt="OpenAI" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="DeepSeek" title="DeepSeek"><img src="https://cdn.simpleicons.org/deepseek" alt="DeepSeek" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="Mistral AI" title="Mistral AI"><img src="https://cdn.simpleicons.org/mistralai" alt="Mistral AI" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="Perplexity" title="Perplexity"><img src="https://cdn.simpleicons.org/perplexity" alt="Perplexity" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile sin-logo" data-nombre="Grok (xAI)" title="Grok (xAI)"></div>
+      <div class="tile" data-nombre="Hugging Face" title="Hugging Face"><img src="https://cdn.simpleicons.org/huggingface" alt="Hugging Face" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="Meta AI" title="Meta AI"><img src="https://cdn.simpleicons.org/meta" alt="Meta AI" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="Anthropic" title="Anthropic"><img src="https://cdn.simpleicons.org/anthropic" alt="Anthropic" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+    </div>
+  </div>
+</section>
+
 <section id="estrella" class="estrella-sec">
   <div class="container">
     <div class="estrella-card">
@@ -398,7 +442,10 @@ ejecuta las pruebas y, si fallan, corrige el código
           <li>Ayuda a que ChronoCode llegue a quienes programan desde el móvil.</li>
           <li>Es la forma más directa de decirnos que te sirve.</li>
         </ul>
+        <div class="estrella-acciones">
         <a class="btn-estrella" href="https://github.com/jesusmoralesrodriguez925-spec/chronocode" target="_blank" rel="noopener">★ Dar una estrella en GitHub</a>
+        <a class="btn-contribuir" href="https://github.com/jesusmoralesrodriguez925-spec/chronocode/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribuir →</a>
+      </div>
       </div>
     </div>
   </div>
