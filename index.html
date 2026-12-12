@@ -243,6 +243,13 @@
     padding: 12px 22px; border-radius: 10px; text-decoration: none;
   }
   .btn-estrella:hover { background: #fde047; text-decoration: none; }
+
+  .evidencias .nota-medicion { color: var(--apagado); font-size: 0.92rem; max-width: 760px; margin: 18px 0 22px; }
+  .btn-banco {
+    display: inline-block; border: 1px solid var(--verde); color: var(--verde);
+    padding: 10px 18px; border-radius: 8px; font-weight: 600; text-decoration: none;
+  }
+  .btn-banco:hover { background: var(--superficie); text-decoration: none; }
 </style>
 </head>
 <body>
@@ -340,27 +347,8 @@ ejecuta las pruebas y, si fallan, corrige el código
     </table>
     </div>
 
-    <div class="caja">
-      <h3>Cómo se midió</h3>
-      <ul>
-        <li>Una persona, un teléfono Android con Termux, un día, con Gemini como proveedor.</li>
-        <li>Seis tareas fijas, con un criterio de éxito comprobado fuera del agente.</li>
-        <li>El tiempo se mide desde que se envía la petición hasta la respuesta final.</li>
-      </ul>
-    </div>
-
-    <div class="caja">
-      <h3>Límites</h3>
-      <ul>
-        <li>La conexión móvil cortó dos intentos (tareas 3 y 4a). Se anotan tal cual.</li>
-        <li>Son mediciones de una sola persona y un solo día. No es un estudio estadístico.</li>
-        <li>No se midió costo, ni otros proveedores de IA.</li>
-        <li>/rewind deshace los cambios de la sesión actual, no los de sesiones anteriores.</li>
-      </ul>
-    </div>
-
-    <p style="margin-top:18px"><a href="https://github.com/jesusmoralesrodriguez925-spec/chronocode/tree/main/banco" target="_blank" rel="noopener">Ver el banco de pruebas y repetir la medición →</a></p>
-  </div>
+    <p class="nota-medicion">Medido por una persona, en un teléfono Android con Termux, un día, con Gemini como proveedor. Algunas tareas se cortaron por la red móvil y se anotan tal cual. No es un estudio estadístico.</p>
+    <a class="btn-banco" href="https://github.com/jesusmoralesrodriguez925-spec/chronocode/tree/main/banco" target="_blank" rel="noopener">Repetir la medición →</a>
 </section>
 
 <section id="enlaces">
