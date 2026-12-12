@@ -175,45 +175,42 @@
   .evidencias .caja ul { margin: 0; padding-left: 20px; color: var(--apagado); }
   .evidencias .caja li { margin-bottom: 6px; }
   .scroll { overflow-x: auto; }
-
-  .acordeon { border-top: 1px solid var(--borde); }
-  .acordeon details { border-bottom: 1px solid var(--borde); }
-  .acordeon summary {
-    list-style: none; cursor: pointer; display: flex; justify-content: space-between;
-    align-items: center; padding: 20px 4px; font-size: 1.15rem; font-weight: 600; color: var(--texto);
-  }
-  .acordeon summary::-webkit-details-marker { display: none; }
-  .acordeon summary:hover { color: var(--verde-suave); }
-  .acordeon .mas { color: var(--verde); font-size: 1.4rem; transition: transform 0.2s ease; }
-  .acordeon details[open] .mas { transform: rotate(45deg); }
-  .acordeon .cuerpo { padding: 0 4px 22px; color: var(--apagado); max-width: 760px; }
-  .acordeon .cuerpo p { margin: 0 0 10px; }
-  .acordeon code { background: #06090a; border: 1px solid var(--borde); border-radius: 6px; padding: 1px 6px; color: var(--verde-suave); font-size: 0.9rem; }
-  .acordeon .limite { color: #fbbf24; font-size: 0.92rem; }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="container">
-    <a class="marca" href="#inicio"><img src="assets/chronocode.png" alt="" width=<section id="caracteristicas">
-  <div class="container">
-    <h2>Cómo funciona ChronoCode</h2>
-    <p class="subtitulo">Lo que hace el agente, tal como funciona hoy.</p>
-    <div class="acordeon">
-<details open><summary><span>Cualquier modelo</span><span class="mas">+</span></summary><div class="cuerpo"><p>Usa tu propia API Key, sin cuentas ni servidores propios. Gemini y Groq están probados; OpenRouter, OpenAI, DeepSeek, Mistral, Perplexity, Grok, Hugging Face, Meta AI y Anthropic están soportados.</p><p>Si un proveedor falla, ChronoCode pasa al siguiente y te dice el motivo.</p></div></details>
-<details><summary><span>Cualquier dispositivo</span><span class="mas">+</span></summary><div class="cuerpo"><p>Pensado para Termux en Android, con instalación en dos comandos (<code>install.sh</code>). Reintenta automáticamente cuando la red móvil se corta.</p><p class="limite">Solo Termux en Android. Windows, macOS y Linux no están soportados.</p></div></details>
-<details><summary><span>Memoria</span><span class="mas">+</span></summary><div class="cuerpo"><p>Guarda lo que le pidas recordar con <code>/remember</code> y lo consulta en las siguientes conversaciones. Todo queda en un archivo local, <code>Chrono.md</code>.</p></div></details>
-<details><summary><span>Servidores MCP</span><span class="mas">+</span></summary><div class="cuerpo"><p>Conecta servicios externos con un comando: <code>/mcp add NOMBRE dirección</code>. Puede ser sin cuenta, con código de dispositivo o con token.</p><p>El agente solo usa las herramientas de lectura de cada servicio. Menciónalo con <code>@NOMBRE</code> en tu petición.</p></div></details>
-<details><summary><span>Skills propios</span><span class="mas">+</span></summary><div class="cuerpo"><p>Escribe tus reglas en un archivo de texto con <code>/skills nuevo NOMBRE</code>. El agente las carga cuando la tarea lo pide.</p><p>Los skills son instrucciones en texto: nunca ejecutan código.</p></div></details>
-<details><summary><span>Comandos de terminal</span><span class="mas">+</span></summary><div class="cuerpo"><p>Escribe <code>!</code> seguido de un comando y se ejecuta directo en Termux (<code>!ls</code>, <code>!git status</code>). Los comandos peligrosos están bloqueados.</p></div></details>
-<details><summary><span>Permisos y confirmación</span><span class="mas">+</span></summary><div class="cuerpo"><p>Nada se escribe ni se borra sin tu <code>s</code>. Puedes confirmar cada archivo por separado, o agrupar todos los cambios de una petición con <code>CHRONO_CONFIRMAR_AGRUPADA=1</code>.</p><p>Si tu mensaje contiene una clave, ChronoCode pregunta antes de enviarlo al modelo.</p></div></details>
-<details><summary><span>Verificación de código</span><span class="mas">+</span></summary><div class="cuerpo"><p>Cada archivo Python que se guarda se revisa: ✓ si está bien, ✗ si tiene un error. Al terminar la petición se revisan de nuevo los archivos que cambiaron.</p></div></details>
-<details><summary><span>Deshacer cambios</span><span class="mas">+</span></summary><div class="cuerpo"><p><code>/rewind</code> deshace el último cambio. <code>/rewind N</code> deshace las últimas N acciones de la sesión actual.</p><p>Cada acción queda anotada con fecha en <code>~/.chronocode/acciones.log</code>.</p></div></details>
-<details><summary><span>Claves seguras</span><span class="mas">+</span></summary><div class="cuerpo"><p>Añade o borra tu clave con <code>/key add NOMBRE CLAVE</code> y <code>/key del NOMBRE</code>. Se guarda en tu <code>.env</code> local, nunca en la web.</p></div></details>
+    <a class="marca" href="#inicio"><img src="assets/chronocode.png" alt="" width="28" height="28"> ChronoCode</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <div class="hero">
+    <div class="container">
+      <div>
+        <h1>Programa desde tu teléfono con un <span>agente de IA</span></h1>
+        <p class="lead">ChronoCode lee tu proyecto, crea y edita archivos, ejecuta pruebas y te pide confirmación antes de cada cambio. Gratis, con tu propia API Key y sin cuentas.</p>
+        <div class="acciones">
+          <a class="btn btn-primario" href="#instalacion">Instalar en Termux</a>
+          <a class="btn btn-secundario" href="https://github.com/jesusmoralesrodriguez925-spec/chronocode" target="_blank" rel="noopener">Ver el código</a>
+        </div>
+      </div>
+      <figure class="foto">
+        <img src="assets/chronocode.png" alt="Logo de ChronoCode, agente de programación para Termux" width="420" height="420">
+        <p>ChronoCode: un agente de terminal para tu bolsillo.</p>
+      </figure>
     </div>
   </div>
-</section> class="card"><div class="icono">↻</div><h3>Corrección automática</h3><p>Si una prueba o un comando falla, el agente lee el error, corrige y vuelve a probar, hasta 3 intentos.</p></div>
+
+  <section id="caracteristicas">
+    <div class="container">
+      <h2>Funciones principales</h2>
+      <p class="subtitulo">Pensado para el teléfono: pantallas pequeñas, conexiones irregulares y ningún servidor propio.</p>
+      <div class="grid">
+        <div class="card"><div class="icono">✓</div><h3>Confirmación en cada cambio</h3><p>Nada se escribe, borra ni ejecuta sin tu aprobación. Cada cambio se muestra antes.</p></div>
+        <div class="card"><div class="icono">↻</div><h3>Corrección automática</h3><p>Si una prueba o un comando falla, el agente lee el error, corrige y vuelve a probar, hasta 3 intentos.</p></div>
         <div class="card"><div class="icono">◫</div><h3>Mapa del proyecto</h3><p>Conoce las clases y funciones de tu código para responder sin leer todo cada vez.</p></div>
         <div class="card"><div class="icono">⇄</div><h3>Servicios MCP</h3><p>Conecta servicios externos con un comando. El agente los usa cuando los mencionas con @.</p></div>
         <div class="card"><div class="icono">⚿</div><h3>Tu clave, tu control</h3><p>Tu API Key se guarda en tu teléfono. El agente avisa si detecta una clave en tu mensaje antes de enviarlo.</p></div>
