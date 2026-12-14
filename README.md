@@ -1,24 +1,29 @@
-# ChronoCode · Landing Page
+# ChronoCode · Web
 
-Landing page oficial de **ChronoCode**, el agente de IA de código abierto para la terminal.
+Sitio público de ChronoCode, el agente de programación para Termux. Se publica con GitHub Pages desde la rama `master`.
 
-## Qué contiene
+Dirección: https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/
 
-- Presentación del proyecto y sus características.
-- Guía de instalación rápida para Termux (Android), Windows, macOS y Linux, con botones para copiar cada comando.
-- Lista de proveedores de IA soportados.
-- Una simulación animada de la terminal que muestra cómo el agente crea y guarda un archivo.
+## Estructura
 
-## Tecnología
+- `index.html`: la página principal (portada, funciones, instalación, evidencias, proveedores, donaciones).
+- `assets/`: logo, imágenes y logos de proveedores.
+- `legal/`: política de privacidad, términos de uso y política del consumidor.
+- `favicon.png`, `apple-touch-icon.png`: iconos del sitio.
+- `sitemap.xml`, `robots.txt`: para los buscadores.
 
-Está hecha con **HTML, CSS y JavaScript** puros, en un solo archivo (`index.html`), sin frameworks ni dependencias de compilación.
+## Ver en local
 
-## Publicación
+```bash
+cd chronocode-web
+python3 -m http.server 8080
+Y abre http://localhost:8080 en el navegador.
 
-Se aloja con **GitHub Pages**. Para verla en local, abre `index.html` en tu navegador.
+Notas
 
-Los logos de los proveedores se cargan desde CDN, así que necesitas conexión a internet para verlos.
+• Las páginas de legal/ son borradores y deben revisarse antes de darlas por definitivas.
+• La dirección de donación en BEP20 debe coincidir con la del README del repo principal.
 
-## Enlaces
+Licencia
 
-- Agente: https://github.com/jesusmoralesrodriguez925-spec/chronocode
+Contenido bajo la licencia MIT del proyecto ChronoCode.
