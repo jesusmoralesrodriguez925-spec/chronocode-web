@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChronoCode: agente de programación con IA para Termux y Android</title>
 <meta name="description" content="ChronoCode es un agente de programación de código abierto que funciona en tu teléfono (Termux, Android). Crea, edita y ejecuta código con tu propia API Key, con confirmación antes de cada cambio.">
@@ -36,247 +37,7 @@
 }
 </script>
 
-<style>
-  :root {
-    --verde: #22c55e;
-    --verde-suave: #86efac;
-    --fondo: #0a0f0c;
-    --superficie: #0f1712;
-    --borde: #1f3a2a;
-    --texto: #e5f5ea;
-    --apagado: #94a3a8;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--fondo);
-    color: var(--texto);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.6;
-  }
-  a { color: var(--verde); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  section { padding: 64px 0; border-top: 1px solid var(--borde); }
-
-  header.top {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(10, 15, 12, 0.92);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--borde);
-  }
-  .top .container { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--texto); }
-  .marca img { width: 28px; height: 28px; border-radius: 6px; }
-  nav a { color: var(--apagado); margin-left: 18px; font-size: 0.95rem; }
-  nav a:hover { color: var(--verde); text-decoration: none; }
-
-  .hero { padding: 72px 0 56px; }
-  .hero .container { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
-  .etiqueta {
-    display: inline-block; font-size: 0.85rem; color: var(--verde-suave);
-    border: 1px solid var(--borde); background: var(--superficie);
-    padding: 4px 12px; border-radius: 999px; margin-bottom: 18px;
-  }
-  h1 { font-size: 2.6rem; line-height: 1.15; margin: 0 0 16px; letter-spacing: -0.02em; }
-  h1 span { color: var(--verde); }
-  .lead { color: var(--apagado); font-size: 1.1rem; max-width: 560px; }
-  .acciones { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn {
-    display: inline-block; padding: 11px 20px; border-radius: 8px;
-    font-weight: 600; font-size: 0.95rem; border: 1px solid var(--verde);
-  }
-  .btn-primario { background: var(--verde); color: #04110a; }
-  .btn-primario:hover { background: var(--verde-suave); text-decoration: none; }
-  .btn-secundario { color: var(--verde); }
-  .btn-secundario:hover { background: var(--superficie); text-decoration: none; }
-
-  .foto {
-    background: var(--superficie); border: 1px solid var(--borde);
-    border-radius: 16px; padding: 28px; text-align: center; margin: 0;
-  }
-  .foto img { max-width: 100%; height: auto; border-radius: 12px; }
-  .foto p { color: var(--apagado); font-size: 0.9rem; margin: 14px 0 0; }
-
-  h2 { font-size: 1.75rem; margin: 0 0 8px; letter-spacing: -0.01em; }
-  .subtitulo { color: var(--apagado); margin: 0 0 32px; max-width: 680px; }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-  .card {
-    background: var(--superficie); border: 1px solid var(--borde);
-    border-radius: 12px; padding: 22px;
-  }
-  .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--texto); }
-  .card p { margin: 0; color: var(--apagado); font-size: 0.95rem; }
-  .icono {
-    width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center;
-    background: #0c2416; color: var(--verde); font-weight: 700; margin-bottom: 14px;
-  }
-
-  pre {
-    background: #06090a; border: 1px solid var(--borde); border-radius: 10px;
-    padding: 18px; overflow-x: auto; font-size: 0.92rem; color: var(--verde-suave);
-  }
-  .aviso {
-    border-left: 3px solid #f59e0b; background: var(--superficie);
-    padding: 14px 18px; border-radius: 8px; color: var(--apagado);
-  }
-  .aviso strong { color: #fbbf24; }
-
-  .enlaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-  .enlaces a {
-    display: flex; align-items: center; gap: 14px; background: var(--superficie); border: 1px solid var(--borde);
-    border-radius: 10px; padding: 16px 18px; color: var(--texto);
-  }
-  .enlaces a:hover { border-color: var(--verde); text-decoration: none; }
-  .ico { flex: 0 0 40px; height: 40px; border-radius: 10px; background: #0c2416; border: 1px solid var(--borde); display: grid; place-items: center; color: var(--verde); }
-  .ico img { width: 22px; height: 22px; }
-  .enlaces strong { display: block; font-weight: 600; }
-  .enlaces small { display: block; color: var(--apagado); margin-top: 4px; }
-
-  .donar .caja {
-    background: var(--superficie); border: 1px solid var(--borde);
-    border-radius: 14px; padding: 26px; max-width: 760px;
-  }
-  .direccion {
-    display: block; word-break: break-all; overflow-wrap: anywhere;
-    background: #06090a; border: 1px solid var(--borde); border-radius: 8px;
-    padding: 12px 14px; color: var(--verde); font-size: 0.92rem; margin: 10px 0 14px;
-  }
-  .fila { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  button.copiar {
-    background: transparent; color: var(--verde); border: 1px solid var(--verde);
-    padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;
-  }
-  button.copiar:hover { background: var(--superficie); }
-  #copiado { color: var(--verde-suave); font-size: 0.9rem; }
-  .advertencia { color: #fbbf24; font-size: 0.92rem; margin-top: 14px; }
-
-  footer { border-top: 1px solid var(--borde); padding: 28px 0; color: var(--apagado); font-size: 0.9rem; }
-  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  footer nav a { margin-left: 0; margin-right: 16px; }
-
-  @media (max-width: 820px) {
-    .hero .container { grid-template-columns: 1fr; }
-    h1 { font-size: 2.1rem; }
-    nav a { margin-left: 12px; font-size: 0.85rem; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-  .evidencias table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 20px 0; }
-  .evidencias th, .evidencias td { border-bottom: 1px solid var(--borde); padding: 10px 8px; text-align: left; vertical-align: top; }
-  .evidencias th { color: var(--verde-suave); font-weight: 600; }
-  .evidencias td.si { color: var(--verde); font-weight: 600; }
-  .evidencias td.no { color: #fbbf24; font-weight: 600; }
-  .evidencias .nota { color: var(--apagado); font-size: 0.9rem; }
-  .evidencias .caja { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 22px; margin-top: 18px; }
-  .evidencias .caja h3 { margin: 0 0 8px; font-size: 1.05rem; }
-  .evidencias .caja ul { margin: 0; padding-left: 20px; color: var(--apagado); }
-  .evidencias .caja li { margin-bottom: 6px; }
-  .scroll { overflow-x: auto; }
-
-  .acordeon { border-top: 1px solid var(--borde); }
-  .acordeon details { border-bottom: 1px solid var(--borde); }
-  .acordeon summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 20px 4px; font-size: 1.15rem; font-weight: 600; color: var(--texto); }
-  .acordeon summary::-webkit-details-marker { display: none; }
-  .acordeon summary:hover { color: var(--verde-suave); }
-  .acordeon .mas { color: var(--verde); font-size: 1.4rem; transition: transform 0.2s ease; }
-  .acordeon details[open] .mas { transform: rotate(45deg); }
-  .acordeon .cuerpo { padding: 0 4px 22px; color: var(--apagado); max-width: 760px; }
-  .acordeon .cuerpo p { margin: 0 0 10px; }
-  .acordeon code { background: #06090a; border: 1px solid var(--borde); border-radius: 6px; padding: 1px 6px; color: var(--verde-suave); font-size: 0.9rem; }
-  .acordeon .limite { color: #fbbf24; font-size: 0.92rem; }
-
-  .top .container { height: 72px; }
-  .marca { font-size: 1.4rem; gap: 12px; }
-  .marca img { width: 42px; height: 42px; border-radius: 0; }
-  .marca-nombre { letter-spacing: -0.01em; }
-  .term {
-    background: #06090a; border: 1px solid var(--borde); border-radius: 14px;
-    padding: 18px 18px 22px; font-family: ui-monospace, Menlo, Consolas, monospace;
-    font-size: 0.82rem; line-height: 1.6; color: var(--verde-suave); min-height: 320px;
-    box-shadow: 0 0 40px rgba(34, 197, 94, 0.08); white-space: pre-wrap; word-break: break-word;
-  }
-  .term .ask { color: #e2e8f0; }
-  .term .dim { color: #64748b; }
-  .term .code { color: #cbd5e1; }
-  .term .ok { color: var(--verde); }
-  .term .txt { color: var(--texto); }
-  .term .cur { display: inline-block; width: 8px; height: 1em; background: var(--verde); vertical-align: -2px; animation: parpadeo 1s steps(1) infinite; }
-  @keyframes parpadeo { 50% { opacity: 0; } }
-  .estrella-bloque { padding-top: 0; }
-  .caja-estrella {
-    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-    background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px;
-    padding: 22px 26px; max-width: 760px;
-  }
-  .caja-estrella p { margin: 6px 0 0; color: var(--apagado); font-size: 0.95rem; }
-
-  .marca img { height: 40px; width: auto; }
-  .marca { font-size: 1.5rem; }
-  .term .kw { color: #c084fc; }
-  .term .fn { color: #7dd3fc; }
-  .term .str { color: #fde68a; }
-  .term .tag { color: #7dd3fc; }
-  .term .com { color: #64748b; font-style: italic; }
-  .term .err { color: #f87171; }
-  .estrella-sec { padding: 40px 0 72px; }
-  .estrella-card {
-    display: flex; gap: 28px; align-items: center; flex-wrap: wrap;
-    background: linear-gradient(135deg, #0f1712 0%, #131f16 100%);
-    border: 1px solid #2a4a33; border-radius: 18px; padding: 32px;
-    max-width: 820px; box-shadow: 0 0 50px rgba(250, 204, 21, 0.06);
-  }
-  .estrella-icono {
-    flex: 0 0 auto; width: 96px; height: 96px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(250, 204, 21, 0.18), rgba(250, 204, 21, 0.02) 70%);
-    border: 1px solid rgba(250, 204, 21, 0.25); display: grid; place-items: center;
-  }
-  .estrella-texto { flex: 1 1 280px; }
-  .estrella-texto h2 { margin: 0 0 10px; font-size: 1.5rem; }
-  .estrella-texto p { margin: 0 0 12px; color: var(--apagado); }
-  .estrella-texto ul { margin: 0 0 20px; padding-left: 20px; color: var(--apagado); }
-  .estrella-texto li { margin-bottom: 6px; }
-  .btn-estrella {
-    display: inline-block; background: #facc15; color: #1a1300; font-weight: 700;
-    padding: 12px 22px; border-radius: 10px; text-decoration: none;
-  }
-  .btn-estrella:hover { background: #fde047; text-decoration: none; }
-
-  .evidencias .nota-medicion { color: var(--apagado); font-size: 0.92rem; max-width: 760px; margin: 18px 0 22px; }
-  .btn-banco {
-    display: inline-block; border: 1px solid var(--verde); color: var(--verde);
-    padding: 10px 18px; border-radius: 8px; font-weight: 600; text-decoration: none;
-  }
-  .btn-banco:hover { background: var(--superficie); text-decoration: none; }
-
-  .estrella-acciones { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-  .btn-contribuir {
-    display: inline-block; border: 1px solid var(--verde); color: var(--verde);
-    padding: 12px 22px; border-radius: 10px; font-weight: 700; text-decoration: none;
-  }
-  .btn-contribuir:hover { background: var(--superficie); text-decoration: none; }
-  .proveedores-sec { padding: 56px 0; border-top: 1px solid var(--borde); }
-  .grid-proveedores {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    border-top: 1px solid var(--borde); border-left: 1px solid var(--borde);
-    max-width: 920px; margin-top: 24px;
-  }
-  .grid-proveedores .tile {
-    aspect-ratio: 1 / 1; display: grid; place-items: center; padding: 18px;
-    border-right: 1px solid var(--borde); border-bottom: 1px solid var(--borde);
-    background: var(--superficie); transition: background 0.2s ease;
-  }
-  .grid-proveedores .tile:hover { background: #0c2416; }
-  .grid-proveedores .tile img { width: 48px; height: 48px; object-fit: contain; }
-  .grid-proveedores .tile.sin-logo::after {
-    content: attr(data-nombre); color: var(--apagado); font-size: 0.88rem;
-    font-weight: 600; text-align: center;
-  }
-
-  .grid-proveedores .tile img { width: 56px; height: 56px; object-fit: contain; }
-</style>
+<link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
@@ -309,7 +70,7 @@
       <div class="card"><div class="icono">⚡</div><h3>Ligero y de bolsillo</h3><p>Arreglar un script, revisar un log, crear un bot pequeño o preparar un texto mientras estás fuera.</p></div>
       <div class="card"><div class="icono">◎</div><h3>Cuando no tienes PC</h3><p>Sigues trabajando desde Termux, con tu propia API Key y con confirmación antes de cada cambio.</p></div>
     </div>
-    <h2 style="margin-top:48px">¿Cuándo usar un agente de escritorio?</h2>
+    <h2 class="separador-lg">¿Cuándo usar un agente de escritorio?</h2>
     <p class="subtitulo">Proyectos grandes y arquitecturas complejas.</p>
     <div class="grid">
       <div class="card"><div class="icono">▣</div><h3>Repositorios grandes</h3><p>Refactorizar muchos archivos a la vez y mantener mucho contexto en una sesión larga.</p></div>
@@ -415,11 +176,11 @@ ejecuta las pruebas y, si fallan, corrige el código
       <h2>Donaciones</h2>
       <p class="subtitulo">ChronoCode es gratuito y seguirá siéndolo. Si te resulta útil, puedes apoyar su desarrollo.</p>
       <div class="caja">
-        <p style="margin:0"><strong>Red:</strong> BNB Smart Chain (BEP20)</p>
-        <p style="margin:12px 0 0"><strong>Dirección:</strong></p>
+        <p class="sin-margen"><strong>Red:</strong> BNB Smart Chain (BEP20)</p>
+        <p class="margen-sm"><strong>Dirección:</strong></p>
         <code id="dir-donar" class="direccion">0xe10D30B2914B49d28C8a4BE47e10D9FF61dbeE83</code>
         <div class="fila">
-          <button type="button" class="copiar" onclick="copiarDireccion()">Copiar dirección</button>
+          <button type="button" class="copiar" id="btn-copiar">Copiar dirección</button>
           <span id="copiado"></span>
         </div>
         <p class="advertencia">⚠️ Envía únicamente USDT por la red BEP20. Otras redes pueden provocar la pérdida de los fondos. Nunca te pediremos claves privadas ni frases de recuperación.</p>
@@ -432,16 +193,16 @@ ejecuta las pruebas y, si fallan, corrige el código
     <h2>Proveedores soportados</h2>
     <p class="subtitulo">Usa la API Key de cualquiera de estos proveedores. Gemini y Groq están probados.</p>
     <div class="grid-proveedores">
-      <div class="tile" data-nombre="Gemini" title="Gemini"><img src="assets/iconos/googlegemini.svg" alt="Gemini" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="Gemini" title="Gemini"><img src="assets/iconos/googlegemini.svg" alt="Gemini" loading="lazy"></div>
       <div class="tile" data-nombre="Groq" title="Groq"><img src="assets/proveedores/groq.svg" alt="Groq" loading="lazy"></div>
-      <div class="tile" data-nombre="OpenRouter" title="OpenRouter"><img src="assets/iconos/openrouter.svg" alt="OpenRouter" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="OpenRouter" title="OpenRouter"><img src="assets/iconos/openrouter.svg" alt="OpenRouter" loading="lazy"></div>
       <div class="tile" data-nombre="OpenAI" title="OpenAI"><img src="assets/proveedores/openai.svg" alt="OpenAI" loading="lazy"></div>
-      <div class="tile" data-nombre="DeepSeek" title="DeepSeek"><img src="assets/iconos/deepseek.svg" alt="DeepSeek" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
-      <div class="tile" data-nombre="Mistral AI" title="Mistral AI"><img src="assets/iconos/mistralai.svg" alt="Mistral AI" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
-      <div class="tile" data-nombre="Perplexity" title="Perplexity"><img src="assets/iconos/perplexity.svg" alt="Perplexity" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="DeepSeek" title="DeepSeek"><img src="assets/iconos/deepseek.svg" alt="DeepSeek" loading="lazy"></div>
+      <div class="tile" data-nombre="Mistral AI" title="Mistral AI"><img src="assets/iconos/mistralai.svg" alt="Mistral AI" loading="lazy"></div>
+      <div class="tile" data-nombre="Perplexity" title="Perplexity"><img src="assets/iconos/perplexity.svg" alt="Perplexity" loading="lazy"></div>
       <div class="tile" data-nombre="Grok (xAI)" title="Grok (xAI)"><img src="assets/proveedores/xai.svg" alt="Grok (xAI)" loading="lazy"></div>
-      <div class="tile" data-nombre="Hugging Face" title="Hugging Face"><img src="assets/iconos/huggingface.svg" alt="Hugging Face" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
-      <div class="tile" data-nombre="Meta AI" title="Meta AI"><img src="assets/iconos/meta.svg" alt="Meta AI" loading="lazy" onerror="this.style.display='none';this.parentNode.classList.add('sin-logo')"></div>
+      <div class="tile" data-nombre="Hugging Face" title="Hugging Face"><img src="assets/iconos/huggingface.svg" alt="Hugging Face" loading="lazy"></div>
+      <div class="tile" data-nombre="Meta AI" title="Meta AI"><img src="assets/iconos/meta.svg" alt="Meta AI" loading="lazy"></div>
       <div class="tile" data-nombre="Anthropic" title="Anthropic"><img src="assets/proveedores/anthropic.svg" alt="Anthropic" loading="lazy"></div>
     </div>
   </div>
@@ -484,105 +245,8 @@ ejecuta las pruebas y, si fallan, corrige el código
   </div>
 </footer>
 
-<script>
-function copiarDireccion() {
-  var texto = document.getElementById("dir-donar").textContent;
-  navigator.clipboard.writeText(texto).then(function () {
-    document.getElementById("copiado").textContent = "Copiado";
-  }).catch(function () {
-    document.getElementById("copiado").textContent = "No se pudo copiar; selecciona la dirección";
-  });
-}
-</script>
+<script src="js/donar.js" defer></script>
 
-<script>
-(function () {
-  var el = document.getElementById("term");
-  if (!el) return;
-  var escenas = [
-    { pre: "> ", t: "crea index.html con un título y un botón", lineas: [
-      '<span class="dim">  → Write</span>',
-      '<span class="dim">  Escribir: index.html</span>',
-      '<span class="dim">  1  </span><span class="tag">&lt;title&gt;</span><span class="str">Prueba</span><span class="tag">&lt;/title&gt;</span>',
-      '<span class="dim">  2  </span><span class="tag">&lt;button&gt;</span><span class="str">Pulsame</span><span class="tag">&lt;/button&gt;</span>',
-      '<span class="ask">¿Guardar index.html? [s/N]: s</span>',
-      '<span class="ok">  ✓ Verificación de sintaxis: OK</span>',
-      'ChronoCode: he creado index.html con el título «Prueba» y un botón «Pulsame».'
-    ]},
-    { pre: "> ", t: "corrige el error de sintaxis en calc.py", lineas: [
-      '<span class="dim">  → Read</span>',
-      '<span class="dim">  → Edit</span>',
-      '<span class="err">  - def suma(a, b)</span>',
-      '<span class="ok">  + def suma(a, b):</span>',
-      '<span class="ask">¿Aplicar el cambio en calc.py? [s/N]: s</span>',
-      '<span class="ok">  ✓ Verificación de sintaxis: OK</span>',
-      'ChronoCode: corregí los dos puntos que faltaban en la función suma.'
-    ]},
-    { pre: "> ", t: "/mapa", lineas: [
-      'Mapa generado: 4 archivos, 6 clases y funciones. Guardado en .chronocode_mapa.json'
-    ]},
-    { pre: "$ ", t: "git status", lineas: [
-      '<span class="kw">On branch</span> <span class="fn">main</span>',
-      '<span class="dim">Changes not staged for commit:</span>',
-      '<span class="err">  modified:   calc.py</span>'
-    ]},
-    { pre: "> ", t: "/rewind 1", lineas: [
-      'Eliminado el archivo creado: index.html'
-    ]}
-  ];
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var lineas = [];
-  var MAX = 9;
-
-  function pintar(cursor) {
-    el.innerHTML = lineas.join("\n") + (cursor ? '\n<span class="cur"></span>' : "");
-  }
-  function esperar(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function empujar(html) {
-    lineas.push(html);
-    if (lineas.length > MAX) lineas = lineas.slice(lineas.length - MAX);
-    pintar(true);
-  }
-  function escribirPrompt(pre, texto) {
-    return new Promise(function (resolve) {
-      var k = 0;
-      (function letra() {
-        if (k <= texto.length) {
-          var previo = lineas.length ? lineas.join("\n") + "\n" : "";
-          el.innerHTML = previo + '<span class="ask">' + pre + texto.slice(0, k) + '</span><span class="cur"></span>';
-          k++;
-          setTimeout(letra, 32 + Math.random() * 40);
-        } else {
-          empujar('<span class="ask">' + pre + texto + "</span>");
-          resolve();
-        }
-      })();
-    });
-  }
-  async function correr() {
-    while (true) {
-      for (var n = 0; n < escenas.length; n++) {
-        var e = escenas[n];
-        await escribirPrompt(e.pre, e.t);
-        for (var j = 0; j < e.lineas.length; j++) {
-          await esperar(380);
-          empujar(e.lineas[j]);
-        }
-        await esperar(2200);
-      }
-      await esperar(1200);
-      lineas = [];
-    }
-  }
-
-  if (reduce) {
-    var primera = escenas[0];
-    lineas = ['<span class="ask">' + primera.pre + primera.t + "</span>"].concat(primera.lineas);
-    pintar(false);
-  } else {
-    correr();
-  }
-})();
-</script>
+<script src="js/terminal.js" defer></script>
 </body>
 </html>
