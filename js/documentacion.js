@@ -154,6 +154,13 @@
     btn.setAttribute("aria-expanded", String(abierto));
   });
   abrir.addEventListener("click", abrirVentana);
+  var cerrarMenu = document.querySelector(".menu-cerrar");
+  if (cerrarMenu) {
+    cerrarMenu.addEventListener("click", function () {
+      menu.hidden = true;
+      btn.setAttribute("aria-expanded", "false");
+    });
+  }
   cerrar.addEventListener("click", cerrarVentana);
   prev.addEventListener("click", function () { if (actual > 0) mostrar(actual - 1); });
   next.addEventListener("click", function () { if (actual < SECCIONES.length - 1) mostrar(actual + 1); });

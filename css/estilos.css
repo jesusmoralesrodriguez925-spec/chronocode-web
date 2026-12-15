@@ -813,3 +813,14 @@ footer nav a {
 .doc-nav { background: none; border: 1px solid var(--verde); color: var(--verde); border-radius: 8px; padding: 10px 14px; cursor: pointer; font-weight: 600; }
 .doc-nav:disabled { opacity: 0.35; cursor: default; }
 body.bloqueado { overflow: hidden; }
+
+.menu-panel { position: fixed; inset: 0; background: #0b0f0d; z-index: 200; display: flex; flex-direction: column; padding: 0 22px; overflow-y: auto; }
+.menu-panel[hidden] { display: none; }
+.menu-top { display: flex; justify-content: space-between; align-items: center; height: 72px; border-bottom: 1px solid #1f2d24; margin: 0 -22px; padding: 0 22px; }
+.menu-logo { width: 40px; height: 40px; }
+.menu-cerrar { background: none; border: 0; color: #e5e7eb; font-size: 1.7rem; cursor: pointer; width: 44px; height: 44px; line-height: 1; }
+.menu-lista { list-style: none; margin: 44px 0 0; padding: 0; }
+.menu-lista li { margin-bottom: 30px; }
+.menu-item { background: none; border: 0; color: #cbd5e1; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.4rem; cursor: pointer; padding: 0; text-align: left; }
+.menu-item .num { color: #64748b; margin-right: 12px; }
+.menu-item:hover, .menu-item:focus { color: #22c55e; outline: none; }
