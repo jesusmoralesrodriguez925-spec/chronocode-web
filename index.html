@@ -44,6 +44,8 @@
 <header class="top">
   <div class="container">
     <a class="marca" href="#inicio"><img src="assets/chronocode-marca.png" alt=""> <span class="marca-nombre">ChronoCode</span></a>
+    <button type="button" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span><span></span></button>
+    <nav id="menu-panel" class="menu-panel" hidden><button type="button" id="abrir-doc" class="menu-item">Documentación</button></nav>
   </div>
 </header>
 
@@ -248,5 +250,18 @@ ejecuta las pruebas y, si fallan, corrige el código
 <script src="js/donar.js" defer></script>
 
 <script src="js/terminal.js" defer></script>
+<div id="doc-modal" class="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-titulo">
+  <div class="doc-barra">
+    <h2 id="doc-titulo"></h2>
+    <button type="button" id="doc-cerrar" class="doc-cerrar" aria-label="Cerrar documentación">✕</button>
+  </div>
+  <div id="doc-cuerpo" class="doc-cuerpo"></div>
+  <div class="doc-pie">
+    <button type="button" id="doc-prev" class="doc-nav">‹ Anterior</button>
+    <span id="doc-contador"></span>
+    <button type="button" id="doc-next" class="doc-nav">Siguiente ›</button>
+  </div>
+</div>
+<script src="js/documentacion.js" defer></script>
 </body>
 </html>
