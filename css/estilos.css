@@ -824,3 +824,6 @@ body.bloqueado { overflow: hidden; }
 .menu-item { background: none; border: 0; color: #cbd5e1; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.4rem; cursor: pointer; padding: 0; text-align: left; }
 .menu-item .num { color: #64748b; margin-right: 12px; }
 .menu-item:hover, .menu-item:focus { color: #22c55e; outline: none; }
+
+/* Logo del menú: mismo tamaño que el de la cabecera */
+.menu-logo { height: 40px; width: auto; }

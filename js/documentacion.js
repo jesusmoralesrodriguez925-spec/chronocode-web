@@ -13,85 +13,186 @@
 
   var SECCIONES = [
     {
-      titulo: "¿Qué es ChronoCode?",
+      titulo: "Introducción",
       bloques: [
-        ["p", "ChronoCode es un agente de programación para Termux, en Android. Le escribes lo que necesitas en lenguaje natural y él lee tu proyecto, propone cambios y ejecuta comandos."],
-        ["p", "Siempre te pide confirmación antes de cambiar un archivo. Usas tu propia API Key y no hay cuentas."]
+        ["p", "ChronoCode es un agente de programación de código abierto que funciona en Termux, en Android. Está pensado para resolver tareas concretas desde el teléfono: corregir un error, revisar un registro, crear un archivo pequeño o preparar un texto cuando no hay una computadora disponible."],
+        ["p", "Funciona con tu propia clave de un proveedor de inteligencia artificial. No hay cuentas, no hay servidores propios y tu código solo se envía al proveedor que tú eliges."],
+        ["p", "La característica principal es el control. El agente propone, tú confirmas. Cada cambio en un archivo y cada comando se muestran antes de ejecutarse, y se pueden deshacer."]
+      ]
+    },
+    {
+      titulo: "Cómo funciona",
+      bloques: [
+        ["p", "Cuando escribes una petición, ChronoCode sigue estos pasos:"],
+        ["ul", [
+          "Envía tu petición al modelo que elegiste, junto con la memoria del agente y, si existe, el mapa del proyecto.",
+          "El modelo decide qué necesita: leer un archivo, buscar texto, crear o editar un archivo, borrar, o ejecutar un comando.",
+          "Las acciones que cambian algo te piden confirmación. Ves el cambio exacto y solo se aplica con tu s.",
+          "Cada archivo Python que se escribe se revisa de inmediato. Si tiene un error, el agente intenta corregirlo, hasta tres veces.",
+          "Al terminar la petición, se revisan otra vez los archivos que cambiaron.",
+          "Si el texto final afirma un cambio que ninguna herramienta confirmó, el agente lo señala al final.",
+          "Cada acción queda anotada con fecha, y puedes deshacerla con /rewind."
+        ]]
       ]
     },
     {
       titulo: "Instalación",
       bloques: [
+        ["p", "Requisitos: Termux instalado (la versión de F-Droid es la recomendada) y conexión a internet."],
         ["p", "Escribe estas líneas en Termux, una por una:"],
         ["pre", "pkg install -y python git\ngit clone --depth 1 https://github.com/jesusmoralesrodriguez925-spec/chronocode.git\ncd chronocode && bash install.sh"],
-        ["p", "Cuando termine, cierra Termux, vuelve a abrirlo y escribe chronocode."]
+        ["p", "El instalador pide confirmación antes de instalar paquetes con pkg, descarga las dependencias de Python y crea el comando chronocode. Cuando termine, cierra Termux, vuelve a abrirlo y escribe:"],
+        ["pre", "chronocode"]
       ]
     },
     {
-      titulo: "Primer uso",
+      titulo: "Claves y modelos",
       bloques: [
-        ["p", "La primera vez te pide tu clave y la guarda en tu teléfono. También puedes añadirla así:"],
-        ["pre", "/key add GEMINI_API_KEY TU_CLAVE"],
-        ["p", "Para ver los modelos que tiene tu clave:"],
-        ["pre", "/modelo lista gemini"]
-      ]
-    },
-    {
-      titulo: "Cómo pedir las cosas",
-      bloques: [
-        ["p", "Háblale como a un compañero. Cuanto más concreto seas, mejor resultado."],
+        ["p", "La primera vez, ChronoCode te pide tu clave y la guarda en un archivo .env local, con permisos solo para tu usuario. También puedes añadirla o quitarla en cualquier momento:"],
+        ["pre", "/key add GEMINI_API_KEY TU_CLAVE\n/key del GEMINI_API_KEY"],
+        ["p", "Para ver los modelos que tu clave puede usar, consulta la lista oficial de cada proveedor:"],
+        ["pre", "/modelo lista gemini"],
+        ["p", "Un modelo más grande suele dar mejores resultados, pero consume más cuota de tu clave. Si un proveedor no responde, ChronoCode pasa al siguiente que tengas configurado y te dice el motivo."],
         ["ul", [
-          "Mal: arregla mi proyecto",
-          "Bien: en main.py, la función saludo() falla si el nombre está vacío; haz que pida el nombre hasta que no esté vacío"
+          "Probados con clave real: Gemini, Groq, OpenAI y Meta AI.",
+          "Soportados y pendientes de prueba: Anthropic, OpenRouter, Mistral AI, Perplexity, Grok (xAI), DeepSeek y Hugging Face."
+        ]]
+      ]
+    },
+    {
+      titulo: "Escribir peticiones",
+      bloques: [
+        ["p", "El agente responde mejor cuando la petición indica el archivo, la función y el resultado esperado. Compara:"],
+        ["ul", [
+          "Poco útil: arregla mi proyecto.",
+          "Útil: en main.py, la función saludo() falla si el nombre está vacío; haz que pida el nombre hasta que no esté vacío."
         ]],
-        ["p", "Si la tarea es grande, pide primero un plan con /plan. No toca nada."]
+        ["p", "Para tareas grandes, usa /plan. Propone los pasos sin tocar nada, y tú decides si seguirlos."],
+        ["p", "Pide una cosa a la vez. Las peticiones cortas y concretas son más fáciles de revisar y de deshacer."]
       ]
     },
     {
       titulo: "Confirmación y verificación",
       bloques: [
-        ["p", "Antes de crear, cambiar o borrar un archivo, ChronoCode te muestra el cambio y pregunta:"],
+        ["p", "Antes de crear, cambiar o borrar un archivo, ChronoCode te muestra el contenido o el cambio exacto y pregunta:"],
         ["pre", "¿Guardar saludo.py? [s/N]:"],
-        ["p", "s aplica el cambio. N o Enter lo cancela. Cuando escribe un archivo Python, lo revisa de inmediato: ✓ si está bien, ✗ si tiene un error, y lo intenta corregir hasta 3 veces."]
+        ["p", "s aplica el cambio. N o Enter lo cancela, y no se modifica nada. Si tu petición toca varios archivos y activaste la confirmación agrupada (variable CHRONO_CONFIRMAR_AGRUPADA=1), verás un resumen de todos los cambios y una sola pregunta."],
+        ["p", "La verificación revisa la sintaxis de cada archivo Python que se escribe. Si el archivo está bien, aparece ✓. Si tiene un error, aparece ✗, y el agente intenta corregirlo hasta tres veces. La verificación no sustituye tu revisión: detecta errores de sintaxis, no errores de lógica."]
       ]
     },
     {
-      titulo: "Comandos",
+      titulo: "Herramientas del agente",
       bloques: [
+        ["p", "El agente puede usar estas herramientas durante una petición. Las que cambian algo siempre piden confirmación."],
         ["ul", [
-          "/help: muestra los comandos",
-          "/key add NOMBRE CLAVE y /key del NOMBRE: gestiona tus claves",
-          "/modelo lista PROVEEDOR: muestra los modelos disponibles",
-          "/rewind [N]: deshace el último cambio o los últimos N",
-          "/plan TAREA: propone un plan sin ejecutarlo",
-          "/mapa: mapa de clases y funciones del proyecto",
-          "/memory y /remember TEXTO: ver y guardar lo que recuerda",
-          "/skills y /comando: crea y usa tus skills y comandos propios",
-          "/mcp: servicios externos (GitHub, filesystem y búsqueda web)",
-          "!COMANDO: ejecuta algo directo en Termux, por ejemplo !git status"
+          "Leer: abre archivos del proyecto. No pide confirmación.",
+          "Buscar: encuentra archivos por nombre y texto dentro del proyecto. No pide confirmación.",
+          "Crear y editar: escribe o cambia archivos dentro del proyecto. Pide confirmación.",
+          "Borrar: elimina archivos o carpetas dentro del proyecto. Pide confirmación.",
+          "Comandos y pruebas: ejecuta comandos de Termux y las pruebas del proyecto. Pide confirmación. Si una prueba falla, el agente intenta corregir y volver a probar, hasta tres veces.",
+          "Lista de tareas: en peticiones largas, el agente anota los pasos y los marca cuando los completa. La lista se ve en pantalla.",
+          "Instalar paquetes: instala herramientas que falten con pkg. Pide confirmación.",
+          "Skills: carga las instrucciones de un skill cuando la tarea coincide con su descripción."
         ]]
+      ]
+    },
+    {
+      titulo: "Referencia de comandos",
+      bloques: [
+        ["p", "Escribe / para ver el menú. Los comandos son estos:"],
+        ["ul", [
+          "/help: muestra los comandos disponibles.",
+          "/clear: borra el chat actual.",
+          "/exit: sale de ChronoCode.",
+          "/key add NOMBRE CLAVE y /key del NOMBRE: añade o borra una clave.",
+          "/modelo lista PROVEEDOR: muestra los modelos disponibles para tu clave.",
+          "/plan TAREA: propone un plan sin ejecutarlo.",
+          "/rewind y /rewind N: deshace el último cambio, o los últimos N de la sesión actual.",
+          "/mapa: genera el mapa de clases y funciones del proyecto.",
+          "/memory: muestra lo que el agente recuerda.",
+          "/remember TEXTO: guarda algo en la memoria del agente.",
+          "/skills: lista tus skills. /skills nuevo NOMBRE y /skills editar NOMBRE los crean o los cambian dentro del chat.",
+          "/comando lista, /comando nuevo NOMBRE y /comando borrar NOMBRE: gestiona tus comandos personalizados.",
+          "/mcp: muestra los servicios externos y su estado. /mcp iniciar NOMBRE los conecta.",
+          "/diff: muestra los cambios de git del proyecto.",
+          "/file RUTA: carga un archivo en la conversación.",
+          "!COMANDO: ejecuta un comando directamente en Termux, sin pasar por el modelo. Por ejemplo !git status o !tail -20 registro.log. Con !cd RUTA cambias la carpeta donde se ejecutan los comandos con !."
+        ]]
+      ]
+    },
+    {
+      titulo: "Comandos personalizados y skills",
+      bloques: [
+        ["p", "Un comando personalizado es una petición que guardas con un nombre. Al escribirlo, el agente recibe esas instrucciones como si las hubieras escrito tú. El comando no ejecuta código por sí mismo: sigue usando las mismas herramientas y confirmaciones."],
+        ["pre", "/comando nuevo revisar-log\nDescripción (una línea): revisa el último registro y resume los errores\nEscribe las instrucciones. Cuando termines, escribe FIN en una línea sola.\nLee logs/app.log, muestra las últimas 50 líneas y resume solo los errores.\nFIN"],
+        ["p", "Después, escribe /revisar-log en el chat, o selecciónalo en el menú de /. Si escribes un texto después del nombre, se añade como argumento. Por ejemplo, /revisar-log app.py."],
+        ["p", "Un skill es un conjunto de instrucciones que el agente carga cuando la tarea coincide con su descripción. Se crean igual, dentro del chat:"],
+        ["pre", "/skills nuevo estilo-py"],
+        ["p", "Para cambiar un skill existente, usa /skills editar NOMBRE. Los skills son texto: nunca ejecutan código."],
+        ["p", "Los comandos se guardan en ~/.chronocode/comandos.json y los skills en ~/.chronocode/skills/. Puedes revisarlos o borrarlos desde ahí."]
       ]
     },
     {
       titulo: "Servicios externos (MCP)",
       bloques: [
-        ["p", "Para ver los servicios y su estado:"],
-        ["pre", "/mcp"],
-        ["p", "Para conectar uno, por ejemplo búsqueda en internet:"],
-        ["pre", "/mcp iniciar web-search"],
-        ["p", "Después, menciónalo con @ en tu petición: @web-search ¿qué cambió en la última versión de Python?"]
+        ["p", "ChronoCode puede usar herramientas de servicios externos mediante el estándar MCP. Hoy hay tres servicios listos para usar:"],
+        ["ul", [
+          "filesystem: lectura de archivos de la carpeta actual. No necesita clave.",
+          "github: repositorios, issues y pull requests, en modo de solo lectura. Necesita GITHUB_TOKEN en tu archivo .env.",
+          "web-search: búsqueda en internet con Brave Search. Necesita BRAVE_API_KEY en tu archivo .env."
+        ]],
+        ["p", "Para ver el estado de cada servicio y conectar uno:"],
+        ["pre", "/mcp\n/mcp iniciar web-search"],
+        ["p", "Si falta una clave, ChronoCode te dice qué variable poner en .env y dónde conseguirla. La primera vez que se inicia un servicio, npx puede tardar más de 20 segundos, porque descarga el paquete. Si pasa, vuelve a intentarlo."],
+        ["p", "Después de conectarlo, menciónalo en tu petición con @: @web-search ¿qué cambió en la última versión de Python? El agente solo ofrece al modelo las herramientas de lectura de cada servicio."]
       ]
     },
     {
-      titulo: "Límites",
+      titulo: "Seguridad",
+      bloques: [
+        ["p", "ChronoCode reduce el riesgo de varias formas. Ninguna sustituye tu revisión de cada cambio."],
+        ["ul", [
+          "Confirmación: ningún archivo se crea, cambia o borra sin tu s.",
+          "Carpeta de trabajo: solo se escribe o borra dentro de la carpeta desde la que abriste el agente.",
+          "Archivos sensibles: no se leen, escriben ni borran archivos como .env, .ssh, .git, .netrc, .aws, .gnupg, ni las claves y los tokens guardados.",
+          "Comandos peligrosos: una lista bloquea comandos como rm -rf /, mkfs, sudo o curl que se ejecuta con sh.",
+          "Claves en el chat: si tu mensaje parece contener una clave de un proveedor, el agente pregunta antes de enviarlo al modelo.",
+          "Claves en los resultados: las claves que aparezcan en la salida de un comando o de un archivo se ocultan antes de enviarlas al modelo.",
+          "Registro: cada acción queda anotada con fecha en ~/.chronocode/acciones.log."
+        ]],
+        ["p", "Recomendación: abre ChronoCode siempre dentro de la carpeta de un proyecto, no desde tu carpeta personal. Así las reglas de escritura se aplican sobre un espacio más pequeño."]
+      ]
+    },
+    {
+      titulo: "Deshacer y registro",
+      bloques: [
+        ["p", "Si un cambio no te convence, /rewind deshace el último. /rewind N deshace los últimos N cambios de la sesión actual."],
+        ["p", "Cada acción queda anotada con fecha en ~/.chronocode/acciones.log, para que puedas revisar qué hizo el agente, incluso en sesiones anteriores."],
+        ["p", "/rewind solo deshace lo que hizo el agente en la sesión actual. Los cambios de sesiones anteriores quedan en el registro, pero no se revierten con el comando."]
+      ]
+    },
+    {
+      titulo: "Límites conocidos",
       bloques: [
         ["ul", [
-          "Los modelos pueden equivocarse. Por eso cada cambio pasa por tu confirmación.",
-          "Solo funciona en Termux, en Android. No hay versión para Windows, macOS ni Linux de escritorio.",
-          "La verificación de sintaxis es solo para Python.",
-          "La red móvil puede cortar una tarea a medias. Repite la petición.",
-          "Para proyectos grandes, usa un agente de escritorio."
+          "Los modelos pueden equivocarse. Por eso cada cambio pasa por tu confirmación y se puede deshacer.",
+          "ChronoCode solo funciona en Termux, en Android. No hay versión para Windows, macOS ni Linux de escritorio.",
+          "La verificación de sintaxis es solo para Python. Otros lenguajes están en desarrollo.",
+          "La red móvil puede cortar una petición a medias. ChronoCode reintenta las conexiones que fallan, pero si la tarea no termina, repítela.",
+          "Los planes gratuitos de los proveedores tienen límites por minuto o por día.",
+          "No inicia sesión en servicios que requieren redirección por navegador, como Notion o Gmail.",
+          "Para proyectos grandes, con muchos archivos y dependencias, un agente de escritorio es la mejor opción."
         ]]
+      ]
+    },
+    {
+      titulo: "Preguntas frecuentes",
+      bloques: [
+        ["p", "¿Mis datos salen del teléfono? Tu código y tus peticiones se envían al proveedor de inteligencia artificial que elegiste, porque ese es el modelo que procesa la petición. ChronoCode no envía nada a servidores propios."],
+        ["p", "¿Puedo usar cualquier proveedor? Sí, siempre que tengas una clave válida. Los proveedores probados con clave real están indicados en la sección de claves y modelos."],
+        ["p", "¿Qué pasa si el agente cambia algo que no quería? Escribe /rewind. Si ya cerraste la sesión, revisa ~/.chronocode/acciones.log para ver qué se hizo."],
+        ["p", "¿Por qué pide confirmación en todo? Porque un cambio en un archivo puede ser difícil de revertir fuera del agente. La confirmación es la forma de que tú decidas, no el modelo."],
+        ["p", "¿Cómo reporto un problema? En el repositorio de GitHub, en la sección de issues, con los pasos para reproducirlo."]
       ]
     }
   ];
