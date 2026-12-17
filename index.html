@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://chronocode-tienda.onrender.com; font-src 'self'; connect-src 'self' https://chronocode-tienda.onrender.com; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ChronoCode: agente de programación con IA para Termux y Android</title>
 <meta name="description" content="ChronoCode es un agente de programación de código abierto que funciona en tu teléfono (Termux, Android). Crea, edita y ejecuta código con tu propia API Key, con confirmación antes de cada cambio.">
@@ -256,6 +256,8 @@ ejecuta las pruebas y, si fallan, corrige el código
   </div>
   <ul class="menu-lista">
     <li><button type="button" id="abrir-doc" class="menu-item"><span class="num">[1]</span>Documentación</button></li>
+    <li><button type="button" id="abrir-tienda" class="menu-item"><span class="num">[2]</span>Productos</button></li>
+    <li><button type="button" id="abrir-perfil" class="menu-item"><span class="num">[3]</span>Perfil</button></li>
   </ul>
 </nav>
 <div id="doc-modal" class="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-titulo">
@@ -271,5 +273,22 @@ ejecuta las pruebas y, si fallan, corrige el código
   </div>
 </div>
 <script src="js/documentacion.js" defer></script>
+<div id="tienda-modal" class="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tienda-titulo">
+  <div class="doc-barra">
+    <h2 id="tienda-titulo">Productos</h2>
+    <button type="button" id="tienda-cerrar" class="doc-cerrar" aria-label="Cerrar productos">✕</button>
+  </div>
+  <div id="tienda-cuerpo" class="doc-cuerpo"></div>
+</div>
+<div id="perfil-modal" class="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="perfil-titulo">
+  <div class="doc-barra">
+    <h2 id="perfil-titulo">Perfil</h2>
+    <button type="button" id="perfil-cerrar" class="doc-cerrar" aria-label="Cerrar perfil">✕</button>
+  </div>
+  <div id="perfil-cuerpo" class="doc-cuerpo"></div>
+</div>
+<script src="js/sesion.js" defer></script>
+<script src="js/tienda.js" defer></script>
+<script src="js/perfil.js" defer></script>
 </body>
 </html>

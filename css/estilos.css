@@ -827,3 +827,26 @@ body.bloqueado { overflow: hidden; }
 
 /* Logo del menú: mismo tamaño que el de la cabecera */
 .menu-logo { height: 40px; width: auto; }
+
+.tienda-intro { color: var(--apagado); margin: 0 0 18px; }
+.tienda-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.tienda-card { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; }
+.tienda-img { position: relative; background: #111815; border-radius: 10px; aspect-ratio: 1 / 1; display: grid; place-items: center; }
+.tienda-img img { width: 86%; height: 86%; object-fit: contain; }
+.tienda-fav { position: absolute; top: 6px; right: 6px; background: rgba(11, 15, 13, 0.7); border: 0; border-radius: 50%; width: 36px; height: 36px; color: #cbd5e1; cursor: pointer; display: grid; place-items: center; }
+.tienda-fav[aria-pressed="true"] { color: #f43f5e; }
+.tienda-card h3 { margin: 10px 0 2px; font-size: 1rem; }
+.tienda-desc { color: var(--apagado); font-size: 0.85rem; margin: 0 0 8px; }
+.tienda-ctrl label { display: block; font-size: 0.85rem; color: var(--apagado); }
+.tienda-ctrl input[type="range"] { width: 100%; accent-color: #22c55e; margin: 6px 0; }
+.tienda-resumen { font-weight: 600; color: var(--texto); margin: 4px 0 10px; font-size: 0.9rem; }
+.tienda-comprar, .tienda-descargar { width: 100%; padding: 10px; border-radius: 8px; font-weight: 600; cursor: pointer; margin-bottom: 6px; }
+.tienda-comprar { background: var(--verde); color: #04140a; border: 0; }
+.tienda-descargar { background: none; border: 1px solid var(--borde); color: var(--apagado); }
+.tienda-descargar:not(:disabled) { border-color: var(--verde); color: var(--verde); }
+.tienda-descargar:disabled { opacity: 0.5; cursor: default; }
+.tienda-pago { background: #06090a; border: 1px solid var(--borde); border-radius: 10px; padding: 10px; margin-top: 6px; font-size: 0.85rem; color: var(--apagado); }
+.tienda-pago[hidden] { display: none; }
+.tienda-dir { display: block; word-break: break-all; color: var(--verde-suave); margin: 6px 0; }
+.tienda-aviso { color: #fbbf24; font-size: 0.8rem; }
+@media (max-width: 380px) { .tienda-grid { grid-template-columns: 1fr; } }
