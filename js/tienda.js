@@ -8,6 +8,7 @@
   if (!btnTienda || !modal || !cuerpo || !window.ChronoSesion) return;
 
   var S = window.ChronoSesion;
+  var TELEGRAM = "https://t.me/Jes_Dev";
   var FAV_KEY = "chronocode-favoritos";
   var CORAZON_VACIO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.35-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.65-9.5 9-9.5 9z"/></svg>';
   var CORAZON_LLENO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.35-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.65-9.5 9-9.5 9z"/></svg>';
@@ -19,6 +20,109 @@
     var bruto = Number(cfg.unidad) * qty;
     if (qty >= cfg.desde) bruto = bruto * (1 - Number(cfg.descuento));
     return bruto.toFixed(2);
+  }
+
+  function boton(texto, clase, onclick) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = clase; b.textContent = texto;
+    b.addEventListener("click", onclick);
+    return b;
+  }
+
+  function errorDe(r) {
+    if (r.status === 401) return "Tu sesión caducó. Vuelve a entrar con GitHub.";
+    return "El servidor no respondió bien (" + r.status + "). Inténtalo en unos minutos.";
+  }
+
+  function pintarPedido(panel, p) {
+    panel.textContent = "";
+    var est = p.estado;
+    var titulo = document.createElement("p");
+    if (est === "pagado") {
+      titulo.textContent = "Pago verificado. Ya puedes descargar tu pedido.";
+    } else if (est === "expirado") {
+      titulo.textContent = "Este pedido expiró. Crea uno nuevo desde la tienda.";
+    } else {
+      titulo.appendChild(document.createTextNode("Envía exactamente "));
+      var monto = document.createElement("strong");
+      monto.textContent = p.monto + " USDT";
+      titulo.appendChild(monto);
+      titulo.appendChild(document.createTextNode(" por la red BNB Smart Chain (BEP20) a:"));
+    }
+    panel.appendChild(titulo);
+
+    if (est === "pendiente") {
+      var dir = document.createElement("code");
+      dir.className = "tienda-dir"; dir.textContent = p.direccion;
+      panel.appendChild(dir);
+      var aviso = document.createElement("p");
+      aviso.className = "tienda-aviso";
+      aviso.textContent = "Envía solo USDT por BEP20. Otras redes pueden provocar la pérdida de los fondos. El monto exacto es el que ves arriba: si envías otro, no se verifica.";
+      panel.appendChild(aviso);
+      panel.appendChild(boton("Verificar pago", "tienda-comprar", function () { verificar(p.id, panel); }));
+    }
+    if (est === "pagado") {
+      panel.appendChild(boton("⬇ Descargar", "tienda-comprar", function () { descargar(p.id, panel); }));
+    }
+    var tg = document.createElement("a");
+    tg.href = TELEGRAM; tg.target = "_blank"; tg.rel = "noopener";
+    tg.className = "tienda-contacto"; tg.textContent = "Hablar conmigo por Telegram";
+    panel.appendChild(tg);
+  }
+
+  var MENSAJE_PAGO = "Tu pago se verificará lo antes posible y tu producto quedará listo para descargar. " +
+    "Vuelve a esta sección en unos minutos y pulsa Verificar pago de nuevo.";
+
+  function verificar(id, panel) {
+    panel.textContent = "Verificando tu pago…";
+    fetch(S.servidor + "/api/pedidos/" + id + "/verificar", { method: "POST", headers: S.cabeceras() })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (p) {
+        if (p && p.estado === "pagado") { pintarPedido(panel, p); return; }
+        mostrarEnProceso(id, panel);
+      })
+      .catch(function () { mostrarEnProceso(id, panel); });
+  }
+
+  function mostrarEnProceso(id, panel) {
+    panel.textContent = "";
+    var t = document.createElement("p");
+    t.textContent = MENSAJE_PAGO;
+    panel.appendChild(t);
+    panel.appendChild(boton("Verificar pago de nuevo", "tienda-comprar", function () { verificar(id, panel); }));
+  }
+
+  function descargar(id, panel) {
+    fetch(S.servidor + "/api/pedidos/" + id + "/descargar", { headers: S.cabeceras() })
+      .then(function (r) {
+        if (!r.ok) throw new Error(errorDe(r));
+        var cd = r.headers.get("Content-Disposition") || "";
+        var m = cd.match(/filename="?([^";]+)"?/);
+        var nombre = m ? m[1] : "chronocode-pedido";
+        return r.blob().then(function (b) { return { blob: b, nombre: nombre }; });
+      })
+      .then(function (d) {
+        var url = URL.createObjectURL(d.blob);
+        var a = document.createElement("a");
+        a.href = url; a.download = d.nombre;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+      })
+      .catch(function (e) { panel.appendChild(document.createTextNode(" " + (e.message || "No se pudo descargar."))); });
+  }
+
+  function comprar(producto, cantidad, panel) {
+    panel.hidden = false;
+    panel.textContent = "Creando tu pedido…";
+    fetch(S.servidor + "/api/pedidos", {
+      method: "POST",
+      headers: Object.assign({ "Content-Type": "application/json" }, S.cabeceras()),
+      body: JSON.stringify({ producto: producto, cantidad: Number(cantidad) })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(errorDe(r));
+      return r.json();
+    }).then(function (p) { pintarPedido(panel, p); })
+      .catch(function (e) { panel.textContent = e.message || "No se pudo crear el pedido."; });
   }
 
   function tarjeta(p, cfg, sesionActiva) {
@@ -66,16 +170,18 @@
     rango.addEventListener("input", refrescar);
     refrescar();
 
-    var comprar = document.createElement("button");
-    comprar.type = "button"; comprar.className = "tienda-comprar";
-    comprar.textContent = sesionActiva ? "Comprar" : "Inicia sesión para comprar";
-    var aviso = document.createElement("p"); aviso.className = "tienda-aviso";
-    comprar.addEventListener("click", function () {
+    var panel = document.createElement("div");
+    panel.className = "tienda-pago"; panel.hidden = true;
+
+    var btnComprar = document.createElement("button");
+    btnComprar.type = "button"; btnComprar.className = "tienda-comprar";
+    btnComprar.textContent = sesionActiva ? "Comprar" : "Inicia sesión para comprar";
+    btnComprar.addEventListener("click", function () {
       if (!sesionActiva) { location.href = S.urlLogin(); return; }
-      aviso.textContent = "Los pedidos se activan en el siguiente paso. Todavía no se cobra nada.";
+      comprar(p.id, rango.value, panel);
     });
-    art.appendChild(comprar);
-    art.appendChild(aviso);
+    art.appendChild(btnComprar);
+    art.appendChild(panel);
     return art;
   }
 
@@ -109,7 +215,6 @@
     cuerpo.appendChild(intro);
     var grid = document.createElement("div"); grid.className = "tienda-grid";
     cuerpo.appendChild(grid);
-
     cargarCatalogo(intro, grid, sesionActiva, 1);
   }
 
@@ -131,6 +236,7 @@
   btnTienda.addEventListener("click", abrirTienda);
   cerrar.addEventListener("click", cerrarTienda);
   document.addEventListener("keydown", function (e) { if (!modal.hidden && e.key === "Escape") cerrarTienda(); });
-  window.abrirTiendaSesion = abrirTienda;
   if (location.hash === "#productos") abrirTienda();
+
+  window.ChronoPedidos = { verificar: verificar, descargar: descargar, pintar: pintarPedido, errorDe: errorDe };
 })();
