@@ -850,3 +850,10 @@ body.bloqueado { overflow: hidden; }
 .tienda-dir { display: block; word-break: break-all; color: var(--verde-suave); margin: 6px 0; }
 .tienda-aviso { color: #fbbf24; font-size: 0.8rem; }
 @media (max-width: 380px) { .tienda-grid { grid-template-columns: 1fr; } }
+
+/* Logo del encabezado: grande, a la altura del nombre */
+.marca img { height: 2.6rem !important; width: auto !important; }
+/* Proveedores grandes: Groq, xAI y OpenAI */
+.grid-proveedores .tile img[alt="Groq"] { width: 100px; height: auto; }
+.grid-proveedores .tile img[alt="Grok (xAI)"] { width: 92px; height: 92px; }
+.grid-proveedores .tile img[alt="OpenAI"] { width: 92px; height: 92px; }
