@@ -857,3 +857,7 @@ body.bloqueado { overflow: hidden; }
 .grid-proveedores .tile img[alt="Groq"] { width: 100px; height: auto; }
 .grid-proveedores .tile img[alt="Grok (xAI)"] { width: 92px; height: 92px; }
 .grid-proveedores .tile img[alt="OpenAI"] { width: 92px; height: 92px; }
+
+/* Correcciones: logo del encabezado y logo de OpenAI */
+header.top a.marca img { height: 52px !important; width: auto !important; }
+.grid-proveedores .tile img[alt="OpenAI"] { width: 84px !important; height: 84px !important; max-width: 100%; display: block; }
