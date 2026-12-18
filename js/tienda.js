@@ -196,6 +196,7 @@
       intro.textContent = "Stickers originales de ChronoCode, a " + Number(cfg.unidad).toFixed(2) +
         " USDT la unidad. Desde " + cfg.desde + " stickers, un " + (Number(cfg.descuento) * 100) + " % menos.";
       cfg.productos.forEach(function (p) { grid.appendChild(tarjeta(p, cfg, sesionActiva)); });
+      grid.querySelectorAll("input[type=range]").forEach(function (r) { r.value = "1"; r.dispatchEvent(new Event("input")); });
     }).catch(function () {
       clearTimeout(timer);
       if (intento < 3) {
@@ -236,7 +237,6 @@
   btnTienda.addEventListener("click", abrirTienda);
   cerrar.addEventListener("click", cerrarTienda);
   document.addEventListener("keydown", function (e) { if (!modal.hidden && e.key === "Escape") cerrarTienda(); });
-  if (location.hash === "#productos") abrirTienda();
 
   window.ChronoPedidos = { verificar: verificar, descargar: descargar, pintar: pintarPedido, errorDe: errorDe };
 })();

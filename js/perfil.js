@@ -55,6 +55,28 @@
     });
   }
 
+  function listaFavoritos(caja) {
+    var t = document.createElement("h3"); t.textContent = "Mis favoritos"; caja.appendChild(t);
+    var zona = document.createElement("div"); caja.appendChild(zona);
+    var ids = [];
+    try { ids = JSON.parse(localStorage.getItem("chronocode-favoritos") || "[]"); } catch (e) {}
+    if (!ids.length) {
+      zona.textContent = "Todavía no tienes favoritos. Toca el corazón de un sticker para guardarlo.";
+      return;
+    }
+    fetch(S.servidor + "/api/productos").then(function (r) { return r.json(); }).then(function (cfg) {
+      cfg.productos.filter(function (p) { return ids.indexOf(p.id) !== -1; }).forEach(function (p) {
+        var item = document.createElement("div"); item.className = "tienda-card";
+        var img = document.createElement("img");
+        img.src = S.servidor + p.img; img.alt = p.nombre;
+        img.style.width = "64px"; img.style.height = "64px"; img.style.objectFit = "contain";
+        var n = document.createElement("p"); n.className = "tienda-desc";
+        n.textContent = p.nombre + " · " + p.desc;
+        item.appendChild(img); item.appendChild(n); zona.appendChild(item);
+      });
+    }).catch(function () { zona.textContent = "No se pudieron cargar tus favoritos."; });
+  }
+
   function render() {
     cuerpo.textContent = "";
     if (!S.token()) {
@@ -77,6 +99,7 @@
       var caja = document.createElement("div");
       cuerpo.appendChild(caja);
       listaPedidos(caja);
+      listaFavoritos(caja);
     }).catch(function () {
       cuerpo.textContent = "No se pudo comprobar tu sesión. Revisa tu conexión.";
     });
