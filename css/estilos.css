@@ -868,3 +868,7 @@ header.top a.marca img { height: 52px !important; width: auto !important; }
 /* Logos del dashboard y del menú: grandes */
 header.top a.marca img { height: 66px !important; width: auto !important; }
 .menu-logo { height: 66px !important; width: auto !important; }
+
+/* Groq y xAI: tamaño grande, como antes */
+.grid-proveedores .tile img[alt="Groq"] { width: 100px !important; height: auto !important; }
+.grid-proveedores .tile img[alt="Grok (xAI)"] { width: 92px !important; height: 92px !important; }
