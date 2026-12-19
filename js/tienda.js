@@ -60,6 +60,7 @@
       aviso.textContent = "Envía solo USDT por BEP20. Otras redes pueden provocar la pérdida de los fondos. El monto exacto es el que ves arriba: si envías otro, no se verifica.";
       panel.appendChild(aviso);
       panel.appendChild(boton("Verificar pago", "tienda-comprar", function () { verificar(p.id, panel); }));
+      panel.appendChild(boton("Cancelar compra", "tienda-descargar", function () { cancelar(p.id, panel); }));
     }
     if (est === "pagado") {
       panel.appendChild(boton("⬇ Descargar", "tienda-comprar", function () { descargar(p.id, panel); }));
@@ -72,6 +73,14 @@
 
   var MENSAJE_PAGO = "Tu pago se verificará lo antes posible y tu producto quedará listo para descargar. " +
     "Vuelve a esta sección en unos minutos y pulsa Verificar pago de nuevo.";
+
+  function cancelar(id, panel) {
+    panel.textContent = "Cancelando…";
+    fetch(S.servidor + "/api/pedidos/" + id + "/cancelar", { method: "POST", headers: S.cabeceras() })
+      .then(function (r) { if (!r.ok) throw new Error(errorDe(r)); return r.json(); })
+      .then(function () { panel.textContent = "Compra cancelada. No se cobró nada."; })
+      .catch(function (e) { panel.textContent = e.message || "No se pudo cancelar la compra."; });
+  }
 
   function verificar(id, panel) {
     panel.textContent = "Verificando tu pago…";
@@ -226,5 +235,5 @@
   cerrar.addEventListener("click", cerrarTienda);
   document.addEventListener("keydown", function (e) { if (!modal.hidden && e.key === "Escape") cerrarTienda(); });
 
-  window.ChronoPedidos = { verificar: verificar, descargar: descargar, pintar: pintarPedido, errorDe: errorDe };
+  window.ChronoPedidos = { verificar: verificar, descargar: descargar, pintar: pintarPedido, errorDe: errorDe, cancelar: cancelar };
 })();

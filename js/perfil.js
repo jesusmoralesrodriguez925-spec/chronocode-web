@@ -45,6 +45,7 @@
         item.appendChild(panel);
         if (p.estado === "pendiente") {
           item.appendChild(boton("Verificar pago", function () { window.ChronoPedidos.verificar(p.id, panel); }));
+          item.appendChild(boton("Cancelar compra", function () { window.ChronoPedidos.cancelar(p.id, panel); }));
         } else if (p.estado === "pagado") {
           item.appendChild(boton("⬇ Descargar", function () { window.ChronoPedidos.descargar(p.id, panel); }));
         }
