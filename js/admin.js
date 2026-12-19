@@ -57,4 +57,5 @@
 
   btn.addEventListener("click", function () { setTimeout(pintar, 1500); });
   setTimeout(pintar, 2500);
+  window.ChronoAdminPintar = pintar;
 })();

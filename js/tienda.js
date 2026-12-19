@@ -74,11 +74,17 @@
   var MENSAJE_PAGO = "Tu pago se verificará lo antes posible y tu producto quedará listo para descargar. " +
     "Vuelve a esta sección en unos minutos y pulsa Verificar pago de nuevo.";
 
-  function cancelar(id, panel) {
+  function cancelar(id, panel, alTerminar) {
     panel.textContent = "Cancelando…";
     fetch(S.servidor + "/api/pedidos/" + id + "/cancelar", { method: "POST", headers: S.cabeceras() })
-      .then(function (r) { if (!r.ok) throw new Error(errorDe(r)); return r.json(); })
-      .then(function () { panel.textContent = "Compra cancelada. No se cobró nada."; })
+      .then(function (r) {
+        if (r.ok) return r.json();
+        return r.json().then(function (d) { throw new Error(d.error || errorDe(r)); }, function () { throw new Error(errorDe(r)); });
+      })
+      .then(function () {
+        if (alTerminar) { alTerminar(); return; }
+        panel.textContent = "Compra cancelada. No se cobró nada.";
+      })
       .catch(function (e) { panel.textContent = e.message || "No se pudo cancelar la compra."; });
   }
 

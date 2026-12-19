@@ -45,7 +45,7 @@
         item.appendChild(panel);
         if (p.estado === "pendiente") {
           item.appendChild(boton("Verificar pago", function () { window.ChronoPedidos.verificar(p.id, panel); }));
-          item.appendChild(boton("Cancelar compra", function () { window.ChronoPedidos.cancelar(p.id, panel); }));
+          item.appendChild(boton("Cancelar compra", function () { window.ChronoPedidos.cancelar(p.id, panel, function () { render(); }); }));
         } else if (p.estado === "pagado") {
           item.appendChild(boton("⬇ Descargar", function () { window.ChronoPedidos.descargar(p.id, panel); }));
         }
@@ -100,6 +100,7 @@
       var caja = document.createElement("div");
       cuerpo.appendChild(caja);
       listaPedidos(caja);
+      if (window.ChronoAdminPintar) window.ChronoAdminPintar();
       listaFavoritos(caja);
     }).catch(function () {
       cuerpo.textContent = "No se pudo comprobar tu sesión. Revisa tu conexión.";
