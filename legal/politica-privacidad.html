@@ -1,16 +1,55 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Política de privacidad - ChronoCode</title>
-<style>body{background:#0a0f0c;color:#e5f5ea;font-family:system-ui,sans-serif;max-width:720px;margin:auto;padding:24px;line-height:1.6}a{color:#22c55e}h1{color:#22c55e}</style>
-</head><body>
-<p><a href="../index.html">← Volver a ChronoCode</a></p>
-<h1>Política de privacidad</h1>
-<p><em>Última actualización: 3 de diciembre de 2026.</em></p>
-<ul>
-<li><strong>Sin servidores propios ni cuentas.</strong> ChronoCode no tiene base de datos ni registro de usuarios.</li>
-<li><strong>Tus datos quedan en tu teléfono.</strong> Tu clave de API se guarda en el archivo <code>.env</code> de tu carpeta, y tus archivos y tu memoria (<code>Chrono.md</code>) también.</li>
-<li><strong>Proveedores de IA.</strong> Lo que escribes y el código que el agente lee se envían al proveedor que elegiste. Su política de privacidad es la que aplica a esos datos.</li>
-<li><strong>Esta web.</strong> Está alojada en GitHub Pages, que puede registrar visitas según sus propias políticas. ChronoCode no recopila estadísticas.</li>
-<li><strong>Tus derechos y contacto.</strong> Para preguntas sobre privacidad, abre un issue en GitHub: <a href="https://github.com/jesusmoralesrodriguez925-spec/chronocode/issues">github.com/jesusmoralesrodriguez925-spec/chronocode/issues</a>.</li>
-</ul>
-</body></html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad · ChronoCode</title>
+<link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+<main class="container legal">
+  <p><a href="../">← Volver a ChronoCode</a></p>
+  <h1>Política de privacidad</h1>
+  <p><strong>Última actualización:</strong> 19 de diciembre de 2026.</p>
+
+  <h2>1. Quién es el responsable</h2>
+  <p>ChronoCode es un proyecto de código abierto (licencia MIT) mantenido por Jesús Morales Rodríguez. Esta política explica qué datos se tratan en la web, en la tienda de stickers, en el perfil, en las reseñas y en el agente de terminal, y para qué.</p>
+
+  <h2>2. El agente ChronoCode no nos envía tus datos</h2>
+  <p>El agente se ejecuta en tu teléfono (Termux). No tenemos un servidor que reciba tus peticiones, tu código ni tus claves. Cuando escribes una petición, el texto y los archivos que el agente lee se envían <strong>directamente al proveedor de inteligencia artificial que elegiste</strong> (Gemini, Groq, OpenAI, Anthropic u otro), con tu propia clave. Ese proveedor trata los datos según su propia política de privacidad, que debes revisar.</p>
+  <p>Tus claves de API se guardan en tu dispositivo, en un archivo <code>.env</code> con permisos solo para tu usuario. Nunca las enviamos a nuestros servidores.</p>
+  <p>Si usas servicios externos (GitHub, búsqueda web con Brave Search), las peticiones van a esos servicios con tu propia clave o token, bajo sus políticas.</p>
+
+  <h2>3. Qué datos tratamos en la tienda, el perfil y las reseñas</h2>
+  <p>Para comprar, dejar una reseña o ver tu perfil, entras con tu cuenta de GitHub. Recibimos y guardamos solo:</p>
+  <ul>
+    <li><strong>Tu nombre de usuario de GitHub</strong> y tu identificador numérico de cuenta. No pedimos tu correo, tu contraseña ni acceso a tus repositorios.</li>
+    <li><strong>Pedidos:</strong> producto, cantidad, monto en USDT, estado del pedido, fecha y, cuando se confirma, el hash de la transacción en la blockchain.</li>
+    <li><strong>Reseñas:</strong> el nombre que escribes, el texto y la fecha. Las reseñas son públicas.</li>
+  </ul>
+  <p>No usamos publicidad, no compartimos tus datos con terceros con fines comerciales y no creamos perfiles para vender información.</p>
+
+  <h2>4. Dónde se guardan</h2>
+  <p>La web está alojada en GitHub Pages. El servidor de la tienda corre en Render y la base de datos (pedidos y reseñas) en Supabase, con servidores en Estados Unidos. GitHub, Render y Supabase tratan además datos técnicos de conexión (como tu dirección IP) según sus propias políticas.</p>
+
+  <h2>5. Almacenamiento en tu navegador</h2>
+  <p>La web guarda en el almacenamiento local de tu navegador tres cosas: el token de tu sesión (para que sigas conectado 30 días o hasta que cierres sesión), tus stickers favoritos y, si no lo has hecho, nada más. No usamos cookies de seguimiento ni de publicidad.</p>
+
+  <h2>6. Cuánto tiempo guardamos los datos</h2>
+  <ul>
+    <li><strong>Pedidos:</strong> lo necesario para demostrar pagos y entregas, normalmente hasta 5 años por obligaciones contables y fiscales.</li>
+    <li><strong>Reseñas:</strong> mientras sigan publicadas. Puedes cancelarla dentro del primer minuto, o pedirnos que la borremos en cualquier momento.</li>
+    <li><strong>Sesión:</strong> 30 días, o hasta que cierres sesión.</li>
+  </ul>
+
+  <h2>7. Tus derechos</h2>
+  <p>Puedes pedirnos en cualquier momento acceso, corrección o borrado de tus datos, escribiéndonos por Telegram a <a href="https://t.me/Jes_Dev">@Jes_Dev</a>. Borraremos tus datos en un plazo razonable, salvo los que debamos conservar por obligación legal (los pedidos pagados). Si vives en la Unión Europea o en otro país con leyes de protección de datos, tienes además el derecho a reclamar ante la autoridad de tu país.</p>
+
+  <h2>8. Menores</h2>
+  <p>La tienda y las reseñas están dirigidas a personas mayores de edad. Si eres menor, no compres ni publiques reseñas sin el permiso de tu familia.</p>
+
+  <h2>9. Cambios en esta política</h2>
+  <p>Si cambiamos algo importante, lo indicaremos en esta página y cambiaremos la fecha de última actualización.</p>
+</main>
+</body>
+</html>
