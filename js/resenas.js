@@ -10,7 +10,7 @@
   var offset = 0;
   var VENTANA_MS = 60000;
 
-  function cancelar(id, art) {
+  function cancelar(id, art, x) {
     var msg = art.querySelector(".resena-msg");
     fetch(S.servidor + "/api/resenas/" + id + "/cancelar", { method: "POST", headers: S.cabeceras() })
       .then(function (r) {
@@ -20,21 +20,32 @@
         });
       })
       .then(function () { art.remove(); })
-      .catch(function (e) { msg.textContent = e.message; });
+      .catch(function (e) { if (msg) msg.textContent = e.message; if (x) x.remove(); });
   }
 
   function tarjeta(r) {
     var art = document.createElement("article");
     art.className = "resena-card dinamica";
+    art.style.position = "relative";
+
     var h = document.createElement("strong"); h.textContent = r.nombre; art.appendChild(h);
     var p = document.createElement("p"); p.textContent = r.texto; art.appendChild(p);
     var f = document.createElement("small"); f.textContent = new Date(r.creado).toLocaleDateString("es"); art.appendChild(f);
-    if (r.propia && Date.now() - new Date(r.creado).getTime() < VENTANA_MS) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "resena-cancelar"; b.textContent = "Cancelar reseña";
-      b.addEventListener("click", function () { cancelar(r.id, art); });
-      art.appendChild(b);
-      var m = document.createElement("p"); m.className = "resena-msg"; art.appendChild(m);
+
+    if (r.propia) {
+      var restante = VENTANA_MS - (Date.now() - new Date(r.creado).getTime());
+      if (restante > 0) {
+        var x = document.createElement("button");
+        x.type = "button";
+        x.className = "resena-x";
+        x.textContent = "✕";
+        x.setAttribute("aria-label", "Cancelar reseña");
+        x.title = "Cancelar reseña (solo durante el primer minuto)";
+        x.addEventListener("click", function () { cancelar(r.id, art, x); });
+        art.appendChild(x);
+        var msg = document.createElement("p"); msg.className = "resena-msg"; art.appendChild(msg);
+        setTimeout(function () { if (x.parentNode) x.remove(); }, restante);
+      }
     }
     return art;
   }
@@ -44,7 +55,7 @@
       offset = 0;
       lista.querySelectorAll(".resena-card.dinamica").forEach(function (n) { n.remove(); });
     }
-    fetch(S.servidor + "/api/resenas?offset=" + offset + "&limit=" + PAGINA)
+    fetch(S.servidor + "/api/resenas?offset=" + offset + "&limit=" + PAGINA, { headers: S.cabeceras() })
       .then(function (r) { return r.json(); })
       .then(function (filas) {
         filas.forEach(function (r) { lista.appendChild(tarjeta(r)); });
