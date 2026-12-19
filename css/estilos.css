@@ -872,3 +872,18 @@ header.top a.marca img { height: 66px !important; width: auto !important; }
 /* Groq y xAI: tamaño grande, como antes */
 .grid-proveedores .tile img[alt="Groq"] { width: 100px !important; height: auto !important; }
 .grid-proveedores .tile img[alt="Grok (xAI)"] { width: 92px !important; height: 92px !important; }
+
+.resena-card { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 18px; margin: 14px 0; }
+.resena-card strong { display: block; margin-bottom: 6px; }
+.resena-card p { color: var(--apagado); margin: 0 0 8px; }
+.resena-card a { color: var(--verde); }
+.resena-card small { color: var(--apagado); }
+.resena-cancelar { margin-top: 8px; background: none; border: 1px solid #f87171; color: #f87171; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.resena-msg { color: #fbbf24; font-size: 0.85rem; }
+.ver-mas { display: block; width: 100%; margin: 14px 0; background: none; border: 1px solid var(--verde); color: var(--verde); border-radius: 8px; padding: 12px; font-weight: 600; cursor: pointer; }
+.resena-form { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.resena-form input, .resena-form textarea { background: #06090a; border: 1px solid var(--borde); color: var(--texto); border-radius: 8px; padding: 10px; font: inherit; }
+.resena-acciones { display: flex; justify-content: space-between; gap: 10px; }
+.resena-acciones button { border-radius: 8px; padding: 10px 16px; cursor: pointer; font-weight: 600; }
+.resena-cancelar-form { background: none; border: 1px solid var(--borde); color: var(--apagado); }
+.resena-enviar { background: var(--verde); color: #04140a; border: 0; font-size: 1.1rem; }
