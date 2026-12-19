@@ -154,21 +154,9 @@
     var h = document.createElement("h3"); h.textContent = p.nombre; art.appendChild(h);
     var d = document.createElement("p"); d.className = "tienda-desc"; d.textContent = p.desc; art.appendChild(d);
 
-    var etiqueta = document.createElement("label"); etiqueta.textContent = "Cantidad: ";
-    var rango = document.createElement("input");
-    rango.type = "range"; rango.min = "1"; rango.max = String(cfg.maximo); rango.step = "1"; rango.value = "1";
-    rango.setAttribute("aria-label", "Cantidad de " + p.nombre);
-    etiqueta.appendChild(rango);
-    art.appendChild(etiqueta);
-
-    var resumen = document.createElement("p"); resumen.className = "tienda-resumen"; art.appendChild(resumen);
-    function refrescar() {
-      var qty = Number(rango.value);
-      var suelto = qty === 1 ? "1 sticker suelto" : qty + " stickers en paquete";
-      resumen.textContent = suelto + " · " + total(qty, cfg) + " USDT";
-    }
-    rango.addEventListener("input", refrescar);
-    refrescar();
+    var resumen = document.createElement("p"); resumen.className = "tienda-resumen";
+    resumen.textContent = "1 sticker · " + Number(cfg.unidad).toFixed(2) + " USDT";
+    art.appendChild(resumen);
 
     var panel = document.createElement("div");
     panel.className = "tienda-pago"; panel.hidden = true;
@@ -178,7 +166,7 @@
     btnComprar.textContent = sesionActiva ? "Comprar" : "Inicia sesión para comprar";
     btnComprar.addEventListener("click", function () {
       if (!sesionActiva) { location.href = S.urlLogin(); return; }
-      comprar(p.id, rango.value, panel);
+      comprar(p.id, 1, panel);
     });
     art.appendChild(btnComprar);
     art.appendChild(panel);
