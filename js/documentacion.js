@@ -133,18 +133,19 @@
       ]
     },
     {
+    {
       titulo: "Servicios externos (MCP)",
       bloques: [
-        ["p", "ChronoCode puede usar herramientas de servicios externos mediante el estándar MCP. Hoy hay tres servicios listos para usar:"],
+        ["p", "ChronoCode puede usar herramientas de servicios externos mediante el estándar MCP. Hoy hay tres servicios:"],
         ["ul", [
-          "filesystem: lectura de archivos de la carpeta actual. No necesita clave.",
-          "github: repositorios, issues y pull requests, en modo de solo lectura. Necesita GITHUB_TOKEN en tu archivo .env.",
-          "web-search: búsqueda en internet con Brave Search. Necesita BRAVE_API_KEY en tu archivo .env."
+          "filesystem: leer y gestionar archivos de la carpeta actual. No necesita clave.",
+          "github: repositorios, issues, pull requests y más. Necesita tu GITHUB_TOKEN.",
+          "web-search: búsqueda en internet con Brave Search. Necesita BRAVE_API_KEY."
         ]],
-        ["p", "Para ver el estado de cada servicio y conectar uno:"],
-        ["pre", "/mcp\n/mcp iniciar web-search"],
-        ["p", "Si falta una clave, ChronoCode te dice qué variable poner en .env y dónde conseguirla. La primera vez que se inicia un servicio, npx puede tardar más de 20 segundos, porque descarga el paquete. Si pasa, vuelve a intentarlo."],
-        ["p", "Después de conectarlo, menciónalo en tu petición con @: @web-search ¿qué cambió en la última versión de Python? El agente solo ofrece al modelo las herramientas de lectura de cada servicio."]
+        ["p", "Para conectar uno:"],
+        ["pre", "/mcp iniciar github"],
+        ["p", "Después, menciónalo con @ en tu petición: @github lista mis repositorios."],
+        ["p", "Las herramientas de lectura se ejecutan sin pedir confirmación. Las de escritura (crear, modificar, borrar o enviar algo) muestran qué van a hacer y piden tu s antes de ejecutarse. Con N, no se ejecutan."]
       ]
     },
     {
