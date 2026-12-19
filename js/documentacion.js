@@ -133,7 +133,6 @@
       ]
     },
     {
-    {
       titulo: "Servicios externos (MCP)",
       bloques: [
         ["p", "ChronoCode puede usar herramientas de servicios externos mediante el estándar MCP. Hoy hay tres servicios:"],
