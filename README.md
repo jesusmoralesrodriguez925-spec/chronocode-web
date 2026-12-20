@@ -26,6 +26,6 @@ cd chronocode-web
 python3 -m http.server 8080
 La tienda y el perfil necesitan el servidor de la tienda publicado, así que su prueba completa se hace desde la web publicada.
 ```
-Licencia
+## Licencia
 
 Contenido bajo la licencia MIT del proyecto ChronoCode.
