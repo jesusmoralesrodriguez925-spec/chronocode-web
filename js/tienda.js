@@ -36,6 +36,7 @@
 
   function pintarPedido(panel, p) {
     panel.textContent = "";
+    if (p.estado === "pendiente") { vigilarPago(p, panel); }
     var est = p.estado;
     var titulo = document.createElement("p");
     if (est === "pagado") {
@@ -86,6 +87,29 @@
         panel.textContent = "Compra cancelada. No se cobró nada.";
       })
       .catch(function (e) { panel.textContent = e.message || "No se pudo cancelar la compra."; });
+  }
+
+  var timerPago = null;
+  function mostrarDescarga(panel, url) {
+    var a = document.createElement("a");
+    a.href = url; a.className = "tienda-comprar"; a.textContent = "⬇ Descargar sticker";
+    a.style.display = "block"; a.style.textAlign = "center"; a.style.textDecoration = "none";
+    a.style.marginTop = "8px"; a.setAttribute("download", "");
+    panel.appendChild(a);
+  }
+  function vigilarPago(p, panel) {
+    if (timerPago) clearInterval(timerPago);
+    timerPago = setInterval(function () {
+      fetch(S.servidor + "/api/stickers/status/" + p.id, { headers: S.cabeceras() })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (d && d.estado === "pagado") {
+            clearInterval(timerPago); timerPago = null;
+            panel.textContent = "Pago verificado. Descarga tu sticker:";
+            mostrarDescarga(panel, d.descarga);
+          }
+        }).catch(function () {});
+    }, 10000);
   }
 
   function verificar(id, panel) {
