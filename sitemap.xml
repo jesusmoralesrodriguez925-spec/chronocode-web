@@ -24,4 +24,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url><loc>https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/products/</loc></url>
+  <url><loc>https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/docs/</loc></url>
+  <url><loc>https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/login/</loc></url>
 </urlset>
