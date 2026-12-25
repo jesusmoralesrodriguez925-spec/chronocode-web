@@ -127,7 +127,7 @@
     estado("Enviando…");
     A.recuperar(correo).then(function () {
       formForgot.reset();
-      estado("Si ese correo tiene una cuenta, te enviamos un enlace para cambiar la contraseña.");
+      estado("Revisa tu correo (también Spam). Si tienes una cuenta con ese correo, recibirás un enlace en unos minutos.");
     }).catch(function () {
       estado("No se pudo enviar el enlace. Inténtalo en unos minutos.");
     });
