@@ -48,6 +48,7 @@
           item.appendChild(boton("Cancelar compra", function () { window.ChronoPedidos.cancelar(p.id, panel, function () { render(); }); }));
         } else if (p.estado === "pagado") {
           item.appendChild(boton("⬇ Descargar", function () { window.ChronoPedidos.descargar(p.id, panel); }));
+          item.appendChild(boton("Borrar compra", function () { borrarCompra(p.id, item); }));
         }
         zona.appendChild(item);
       });
@@ -76,6 +77,13 @@
         item.appendChild(img); item.appendChild(n); zona.appendChild(item);
       });
     }).catch(function () { zona.textContent = "No se pudieron cargar tus favoritos."; });
+  }
+
+  function borrarCompra(id, item) {
+    if (!confirm("¿Borrar esta compra? Se elimina por completo y ya no podrás descargarla.")) return;
+    fetch(S.servidor + "/api/pedidos/" + id + "/borrar", { method: "POST", headers: S.cabeceras() })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); item.remove(); })
+      .catch(function () { alert("No se pudo borrar la compra. Inténtalo de nuevo."); });
   }
 
   function render() {
