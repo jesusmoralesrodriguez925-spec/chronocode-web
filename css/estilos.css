@@ -899,3 +899,10 @@ header.top a.marca img { height: 66px !important; width: auto !important; }
 .tienda-card .tienda-resumen { margin: 4px 0 10px; }
 .tienda-card .tienda-comprar { margin-top: auto; }
 .tienda-card .tienda-pago { margin-top: 8px; }
+
+/* Formularios de cuenta */
+.auth-form { display: flex; flex-direction: column; gap: 10px; margin: 12px 0 22px; max-width: 420px; }
+.auth-form input { background: #06090a; border: 1px solid var(--borde); color: var(--texto); border-radius: 8px; padding: 12px; font: inherit; }
+.auth-form button { background: var(--verde); color: #04140a; border: 0; border-radius: 8px; padding: 12px; font-weight: 600; cursor: pointer; }
+.auth-status { min-height: 1.4em; color: #fbbf24; }
+.auth-link { background: none; border: 0; color: var(--verde); cursor: pointer; padding: 0; text-decoration: underline; font: inherit; }
