@@ -89,7 +89,7 @@
   }
 
   function recuperar(email) {
-    return peticion("/auth/v1/recover?redirect_to=" + encodeURIComponent("https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/login/"), "POST", { email: email });
+    return peticion("/auth/v1/recover?redirect_to=" + encodeURIComponent("https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/reset/"), "POST", { email: email });
   }
 
   function nuevaContrasena(password) {

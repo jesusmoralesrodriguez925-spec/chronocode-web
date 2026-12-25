@@ -132,4 +132,27 @@
       estado("No se pudo enviar el enlace. Inténtalo en unos minutos.");
     });
   });
+
+  var formReset = el("form-newpass");
+  if (formReset && !formLogin) {
+    A.procesarHash().then(function (r) {
+      if (r && r.tipo === "recovery") {
+        estado("Escribe tu nueva contraseña.");
+      } else if (!A.sesionValida()) {
+        estado("Este enlace ya no es válido. Pide uno nuevo desde ¿Olvidaste tu contraseña?");
+        formReset.hidden = true;
+      }
+    });
+    formReset.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var p1 = valor("new-pass"), p2 = valor("new-pass2");
+      if (p1.length < 10) { estado("La contraseña debe tener al menos 10 caracteres."); return; }
+      if (p1 !== p2) { estado("Las contraseñas no coinciden."); return; }
+      A.nuevaContrasena(p1).then(function () {
+        formReset.reset();
+        estado("Contraseña actualizada. Te llevamos al inicio…");
+        setTimeout(function () { location.href = HOME; }, 1000);
+      }).catch(function (err) { estado((err && err.message) || "No se pudo cambiar la contraseña."); });
+    });
+  }
 })();

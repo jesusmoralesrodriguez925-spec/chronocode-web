@@ -923,3 +923,6 @@ header.top a.marca img { height: 66px !important; width: auto !important; }
 .enlace-verde:hover { text-decoration: underline; }
 .auth-form a.enlace-verde { align-self: flex-end; }
 .cuenta { text-align: center; color: var(--apagado); margin-top: 18px; }
+
+/* Los formularios ocultos deben ocultarse */
+.auth-form[hidden] { display: none !important; }
