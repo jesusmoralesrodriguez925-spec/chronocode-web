@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <base href="/chronocode-web/">
 <link rel="canonical" href="https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/login/">
 <meta charset="utf-8">
 <meta name="google-site-verification" content="GLRK93OeLYAQ1EyWalPs2I_vjLB7psSU8MtwUJsG2J4" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://chronocode-tienda.onrender.com; font-src 'self'; connect-src 'self' https://chronocode-tienda.onrender.com; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://chronocode-tienda.onrender.com; font-src 'self'; connect-src 'self' https://chronocode-tienda.onrender.com https://fzjjzdfivdlbnhqpwgln.supabase.co; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iniciar sesión · ChronoCode</title>
+<title>Account · ChronoCode</title>
 
 <meta name="keywords" content="ChronoCode, agente de programación, Termux, Android, IA en la terminal, código abierto, MCP, BYOK">
 <meta name="robots" content="index, follow">
@@ -27,7 +27,7 @@
 
 
 <link rel="stylesheet" href="css/estilos.css">
-<meta name="description" content="Inicia sesión en ChronoCode para ver tus pedidos, tus favoritos y tus reseñas.">
+<meta name="description" content="Sign in or create your ChronoCode account to see your orders, favorites and reviews.">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -48,7 +48,40 @@
   </div>
 </header>
 
-<main id="inicio"><section class="legal container"><h1>Iniciar sesión</h1><p>El inicio de sesión con correo y contraseña llega en la siguiente fase. Mientras tanto, entra con tu cuenta de GitHub desde Perfil.</p><p><a href="/chronocode-web/">Volver al inicio</a></p></section></main><footer>
+<main id="inicio"><section class="legal container auth">
+<h1>Account</h1>
+<p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
+<div id="auth-signed-out">
+  <h2>Sign in</h2>
+  <form id="form-login" class="auth-form">
+    <input type="email" autocomplete="email" placeholder="Email" required>
+    <input type="password" autocomplete="current-password" placeholder="Password" required>
+    <button type="submit">Sign in</button>
+  </form>
+  <button type="button" id="btn-recover-open" class="auth-link">Forgot your password?</button>
+  <form id="form-recover" class="auth-form" hidden>
+    <input type="email" autocomplete="email" placeholder="Email" required>
+    <button type="submit">Send reset link</button>
+  </form>
+  <form id="form-newpass" class="auth-form" hidden>
+    <input type="password" autocomplete="new-password" placeholder="New password (10+ characters)" required>
+    <input type="password" autocomplete="new-password" placeholder="Repeat new password" required>
+    <button type="submit">Save new password</button>
+  </form>
+  <h2>Create account</h2>
+  <form id="form-register" class="auth-form">
+    <input type="email" autocomplete="email" placeholder="Email" required>
+    <input type="password" autocomplete="new-password" placeholder="Password (10+ characters)" required>
+    <input type="password" autocomplete="new-password" placeholder="Repeat password" required>
+    <button type="submit">Create account</button>
+  </form>
+</div>
+<div id="auth-signed-in" hidden>
+  <p>Signed in as <strong id="auth-email"></strong></p>
+  <button type="button" id="btn-signout" class="auth-link">Sign out</button>
+</div>
+<p><a href="/chronocode-web/">Back to home</a></p>
+</section></main><footer>
   <div class="container">
     <span>© 2026 ChronoCode · Licencia MIT</span>
     <nav>
@@ -107,6 +140,7 @@
 <script src="js/resenas.js" defer></script>
 <script src="js/soporte.js" defer></script>
 <script src="js/admin.js" defer></script>
-<script src="js/subpagina.js" defer></script>
+<script src="js/auth.js" defer></script>
+<script src="js/auth-page.js" defer></script>
 </body>
 </html>

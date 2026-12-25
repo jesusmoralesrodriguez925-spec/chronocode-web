@@ -64,7 +64,7 @@
   }
 
   function registrar(email, password) {
-    return peticion("/auth/v1/signup", "POST", { email: email, password: password });
+    return peticion("/auth/v1/signup?redirect_to=" + encodeURIComponent("https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/login/"), "POST", { email: email, password: password });
   }
 
   function entrar(email, password) {
@@ -80,7 +80,7 @@
   }
 
   function recuperar(email) {
-    return peticion("/auth/v1/recover", "POST", { email: email });
+    return peticion("/auth/v1/recover?redirect_to=" + encodeURIComponent("https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/login/"), "POST", { email: email });
   }
 
   function nuevaContrasena(password) {
