@@ -9,5 +9,6 @@
     var ruta = location.pathname.replace(/\/+$/, "");
     if (/\/products$/.test(ruta)) abrirSeccion("abrir-tienda", "tienda-cerrar");
     if (/\/docs$/.test(ruta)) abrirSeccion("abrir-doc", "doc-cerrar");
+    if (/\/profile$/.test(ruta)) abrirSeccion("abrir-perfil", "perfil-cerrar");
   });
 })();
