@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<base href="/chronocode-web/">
+<link rel="canonical" href="https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/forgot/">
+<meta charset="utf-8">
+<meta name="google-site-verification" content="GLRK93OeLYAQ1EyWalPs2I_vjLB7psSU8MtwUJsG2J4" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://chronocode-tienda.onrender.com; font-src 'self'; connect-src 'self' https://chronocode-tienda.onrender.com https://fzjjzdfivdlbnhqpwgln.supabase.co; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recuperar contraseña · ChronoCode</title>
+
+<meta name="keywords" content="ChronoCode, agente de programación, Termux, Android, IA en la terminal, código abierto, MCP, BYOK">
+<meta name="robots" content="index, follow">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="css/estilos.css">
+<meta name="description" content="Recupera el acceso a tu cuenta de ChronoCode.">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ChronoCode">
+<meta property="og:title" content="ChronoCode · El copiloto de IA para tu bolsillo">
+<meta property="og:description" content="ChronoCode: el copiloto de IA para tu bolsillo. Agente de programación para Termux (Android) con tu propia API Key. Confirmas cada cambio y puedes deshacerlo.">
+<meta property="og:url" content="https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/">
+<meta property="og:image" content="https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/og-image.png">
+</head>
+<body>
+
+<header class="top">
+  <div class="container">
+    <a class="marca" href="#inicio"><img src="assets/stickers/chronocode.svg" alt=""> <span class="marca-nombre">ChronoCode</span></a>
+    <button type="button" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="inicio"><section class="auth-card"><h1>Recuperar contraseña</h1><form id="form-forgot" class="auth-form"><label>Correo<input type="email" id="forgot-email" autocomplete="email" required></label><button type="submit">Enviar enlace</button></form><p class="auth-status" id="auth-status" role="status" aria-live="polite"></p><p class="cuenta"><a class="enlace-verde" href="/chronocode-web/login/">Volver a iniciar sesión</a></p></section></main><footer>
+  <div class="container">
+    <span>© 2026 ChronoCode · Licencia MIT</span>
+    <nav>
+      <a href="legal/politica-privacidad.html" target="_blank" rel="noopener">Privacidad</a>
+      <a href="legal/terminos-uso.html" target="_blank" rel="noopener">Términos</a>
+      <a href="legal/politica-consumidor.html" target="_blank" rel="noopener">Consumidor</a>
+    </nav>
+  </div>
+</footer>
+
+
+<nav id="menu-panel" class="menu-panel" hidden aria-label="Menú principal">
+  <div class="menu-top">
+    <img src="assets/stickers/chronocode.svg" alt="" class="menu-logo">
+    <button type="button" class="menu-cerrar" aria-label="Cerrar menú">✕</button>
+  </div>
+  <ul class="menu-lista">
+    <li><button type="button" id="abrir-doc" class="menu-item"><span class="num">[1]</span>Documentación</button></li>
+    <li><button type="button" id="abrir-tienda" class="menu-item"><span class="num">[2]</span>Productos</button></li>
+    <li><button type="button" id="abrir-perfil" class="menu-item"><span class="num">[3]</span>Perfil</button></li>
+    <li><button type="button" id="abrir-soporte" class="menu-item"><span class="num">[4]</span>Soporte</button></li>
+  </ul>
+</nav>
+<div id="doc-modal" class="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-titulo">
+  <div class="doc-barra">
+    <h2 id="doc-titulo"></h2>
+    <button type="button" id="doc-cerrar" class="doc-cerrar" aria-label="Cerrar documentación">✕</button>
+  </div>
+  <div id="doc-cuerpo" class="doc-cuerpo"></div>
+  <div class="doc-pie">
+    <button type="button" id="doc-prev" class="doc-nav">‹ Anterior</button>
+    <span id="doc-contador"></span>
+    <button type="button" id="doc-next" class="doc-nav">Siguiente ›</button>
+  </div>
+</div>
+<div id="tienda-modal" class="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tienda-titulo">
+  <div class="doc-barra">
+    <h2 id="tienda-titulo">Productos</h2>
+    <button type="button" id="tienda-cerrar" class="doc-cerrar" aria-label="Cerrar productos">✕</button>
+  </div>
+  <div id="tienda-cuerpo" class="doc-cuerpo"></div>
+</div>
+<div id="perfil-modal" class="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="perfil-titulo">
+  <div class="doc-barra">
+    <h2 id="perfil-titulo">Perfil</h2>
+    <button type="button" id="perfil-cerrar" class="doc-cerrar" aria-label="Cerrar perfil">✕</button>
+  </div>
+  <div id="perfil-cuerpo" class="doc-cuerpo"></div>
+</div>
+<script src="js/auth.js" defer></script>
+<script src="js/auth-page.js" defer></script>
+</body>
+</html>

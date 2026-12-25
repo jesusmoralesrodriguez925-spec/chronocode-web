@@ -2,6 +2,7 @@
   var SB_URL = "https://fzjjzdfivdlbnhqpwgln.supabase.co";
   var SB_KEY = "sb_publishable_2NF_F21t3zy66DFYlKtmwQ_ZuPOWA9t";
   var KEY = "chronocode-auth";
+  var LOGIN_URL = "https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/login/";
 
   function leer() {
     try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; }
@@ -64,7 +65,15 @@
   }
 
   function registrar(email, password) {
-    return peticion("/auth/v1/signup?redirect_to=" + encodeURIComponent("https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/login/"), "POST", { email: email, password: password });
+    return peticion("/auth/v1/signup?redirect_to=" + encodeURIComponent(LOGIN_URL), "POST", { email: email, password: password })
+      .then(function (d) {
+        if (d && Array.isArray(d.identities) && d.identities.length === 0) {
+          var e = new Error("user_already_exists");
+          e.codigo = "user_already_exists";
+          throw e;
+        }
+        return d;
+      });
   }
 
   function entrar(email, password) {

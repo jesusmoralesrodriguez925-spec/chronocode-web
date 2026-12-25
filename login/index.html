@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <base href="/chronocode-web/">
 <link rel="canonical" href="https://jesusmoralesrodriguez925-spec.github.io/chronocode-web/login/">
@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://chronocode-tienda.onrender.com; font-src 'self'; connect-src 'self' https://chronocode-tienda.onrender.com https://fzjjzdfivdlbnhqpwgln.supabase.co; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Account · ChronoCode</title>
+<title>Iniciar sesión · ChronoCode</title>
 
 <meta name="keywords" content="ChronoCode, agente de programación, Termux, Android, IA en la terminal, código abierto, MCP, BYOK">
 <meta name="robots" content="index, follow">
@@ -27,7 +27,7 @@
 
 
 <link rel="stylesheet" href="css/estilos.css">
-<meta name="description" content="Sign in or create your ChronoCode account to see your orders, favorites and reviews.">
+<meta name="description" content="Inicia sesión en ChronoCode con GitHub o con tu correo para ver tus pedidos, tus favoritos y tus reseñas.">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -48,40 +48,7 @@
   </div>
 </header>
 
-<main id="inicio"><section class="legal container auth">
-<h1>Account</h1>
-<p id="auth-status" class="auth-status" role="status" aria-live="polite"></p>
-<div id="auth-signed-out">
-  <h2>Sign in</h2>
-  <form id="form-login" class="auth-form">
-    <input type="email" autocomplete="email" placeholder="Email" required>
-    <input type="password" autocomplete="current-password" placeholder="Password" required>
-    <button type="submit">Sign in</button>
-  </form>
-  <button type="button" id="btn-recover-open" class="auth-link">Forgot your password?</button>
-  <form id="form-recover" class="auth-form" hidden>
-    <input type="email" autocomplete="email" placeholder="Email" required>
-    <button type="submit">Send reset link</button>
-  </form>
-  <form id="form-newpass" class="auth-form" hidden>
-    <input type="password" autocomplete="new-password" placeholder="New password (10+ characters)" required>
-    <input type="password" autocomplete="new-password" placeholder="Repeat new password" required>
-    <button type="submit">Save new password</button>
-  </form>
-  <h2>Create account</h2>
-  <form id="form-register" class="auth-form">
-    <input type="email" autocomplete="email" placeholder="Email" required>
-    <input type="password" autocomplete="new-password" placeholder="Password (10+ characters)" required>
-    <input type="password" autocomplete="new-password" placeholder="Repeat password" required>
-    <button type="submit">Create account</button>
-  </form>
-</div>
-<div id="auth-signed-in" hidden>
-  <p>Signed in as <strong id="auth-email"></strong></p>
-  <button type="button" id="btn-signout" class="auth-link">Sign out</button>
-</div>
-<p><a href="/chronocode-web/">Back to home</a></p>
-</section></main><footer>
+<main id="inicio"><section class="auth-card"><h1>Iniciar sesión</h1><div id="bloque-entrar"><a class="btn-github" id="btn-github" href="/chronocode-web/"><img src="assets/iconos/github.svg" alt="" width="22" height="22"> Iniciar sesión con GitHub</a><div class="sep"><span>o</span></div><form id="form-login" class="auth-form"><label>Correo<input type="email" id="login-email" autocomplete="email" required></label><label>Contraseña<span class="pw-wrap"><input type="password" id="login-pass" autocomplete="current-password" required><button type="button" class="eye" data-target="login-pass" aria-label="Mostrar contraseña" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label><a class="enlace-verde" href="/chronocode-web/forgot/">¿Olvidaste tu contraseña?</a><button type="submit">Iniciar sesión</button></form><p class="cuenta">¿No tienes cuenta? <a class="enlace-verde" href="/chronocode-web/signup/">Crear cuenta</a></p></div><div id="bloque-sesion" hidden><p>Ya tienes sesión iniciada como <strong id="sesion-quien"></strong>.</p><p><a class="enlace-verde" href="/chronocode-web/">Ir al inicio</a></p><button type="button" id="btn-salir" class="auth-link">Cerrar sesión</button></div><form id="form-newpass" class="auth-form" hidden><label>Nueva contraseña<span class="pw-wrap"><input type="password" id="new-pass" autocomplete="new-password" required><button type="button" class="eye" data-target="new-pass" aria-label="Mostrar contraseña" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label><label>Repetir nueva contraseña<span class="pw-wrap"><input type="password" id="new-pass2" autocomplete="new-password" required><button type="button" class="eye" data-target="new-pass2" aria-label="Mostrar contraseña" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label><button type="submit">Guardar contraseña</button></form><p class="auth-status" id="auth-status" role="status" aria-live="polite"></p></section></main><footer>
   <div class="container">
     <span>© 2026 ChronoCode · Licencia MIT</span>
     <nav>
@@ -92,9 +59,7 @@
   </div>
 </footer>
 
-<script src="js/donar.js" defer></script>
 
-<script src="js/terminal.js" defer></script>
 <nav id="menu-panel" class="menu-panel" hidden aria-label="Menú principal">
   <div class="menu-top">
     <img src="assets/stickers/chronocode.svg" alt="" class="menu-logo">
@@ -119,7 +84,6 @@
     <button type="button" id="doc-next" class="doc-nav">Siguiente ›</button>
   </div>
 </div>
-<script src="js/documentacion.js" defer></script>
 <div id="tienda-modal" class="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="tienda-titulo">
   <div class="doc-barra">
     <h2 id="tienda-titulo">Productos</h2>
@@ -135,11 +99,6 @@
   <div id="perfil-cuerpo" class="doc-cuerpo"></div>
 </div>
 <script src="js/sesion.js" defer></script>
-<script src="js/tienda.js" defer></script>
-<script src="js/perfil.js" defer></script>
-<script src="js/resenas.js" defer></script>
-<script src="js/soporte.js" defer></script>
-<script src="js/admin.js" defer></script>
 <script src="js/auth.js" defer></script>
 <script src="js/auth-page.js" defer></script>
 </body>

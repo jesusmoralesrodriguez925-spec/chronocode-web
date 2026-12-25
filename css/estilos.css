@@ -906,3 +906,20 @@ header.top a.marca img { height: 66px !important; width: auto !important; }
 .auth-form button { background: var(--verde); color: #04140a; border: 0; border-radius: 8px; padding: 12px; font-weight: 600; cursor: pointer; }
 .auth-status { min-height: 1.4em; color: #fbbf24; }
 .auth-link { background: none; border: 0; color: var(--verde); cursor: pointer; padding: 0; text-decoration: underline; font: inherit; }
+
+/* Páginas de cuenta: inicio de sesión, crear cuenta y recuperar contraseña */
+.auth-card { max-width: 420px; margin: 0 auto; padding: 8px 0 40px; }
+.auth-card h1 { margin-bottom: 18px; }
+.btn-github { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 13px; border-radius: 8px; border: 1px solid var(--borde); background: #111815; color: var(--texto); text-decoration: none; font-weight: 600; box-sizing: border-box; }
+.sep { display: flex; align-items: center; gap: 12px; color: var(--apagado); margin: 18px 0; }
+.sep::before, .sep::after { content: ""; flex: 1; height: 1px; background: var(--borde); }
+.auth-form label { display: block; color: var(--apagado); font-size: 0.9rem; }
+.auth-form input { width: 100%; box-sizing: border-box; margin-top: 6px; }
+.pw-wrap { position: relative; display: block; }
+.pw-wrap input { padding-right: 48px; }
+.eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--apagado); cursor: pointer; padding: 6px; display: grid; place-items: center; }
+.eye[aria-pressed="true"] { color: var(--verde); }
+.enlace-verde { color: var(--verde); font-weight: 600; text-decoration: none; }
+.enlace-verde:hover { text-decoration: underline; }
+.auth-form a.enlace-verde { align-self: flex-end; }
+.cuenta { text-align: center; color: var(--apagado); margin-top: 18px; }

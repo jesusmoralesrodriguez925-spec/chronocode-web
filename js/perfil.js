@@ -81,10 +81,19 @@
   function render() {
     cuerpo.textContent = "";
     if (!S.token()) {
+      var sesionEmail = window.ChronoAuth && ChronoAuth.sesionValida();
+      if (sesionEmail) {
+        cuerpo.appendChild(linea("Correo", sesionEmail.user.email));
+        var nota = document.createElement("p"); nota.className = "tienda-desc";
+        nota.textContent = "Tus pedidos se vinculan a tu cuenta de GitHub. Inicia sesión con GitHub para verlos.";
+        cuerpo.appendChild(nota);
+        cuerpo.appendChild(boton("Cerrar sesión", function () { ChronoAuth.salir().then(function () { render(); }); }));
+        return;
+      }
       var p = document.createElement("p"); p.className = "tienda-intro";
-      p.textContent = "No has iniciado sesión. Con tu cuenta de GitHub verás aquí tus datos y tus pedidos.";
+      p.textContent = "No has iniciado sesión. Inicia sesión para ver tus datos y tus pedidos.";
       cuerpo.appendChild(p);
-      cuerpo.appendChild(boton("Entrar con GitHub", function () { location.href = S.urlLogin(); }));
+      cuerpo.appendChild(boton("Iniciar sesión", function () { location.href = "/chronocode-web/login/"; }));
       return;
     }
     var cargando = document.createElement("p"); cargando.className = "tienda-intro";
