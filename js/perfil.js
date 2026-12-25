@@ -81,15 +81,6 @@
   function render() {
     cuerpo.textContent = "";
     if (!S.token()) {
-      var sesionEmail = window.ChronoAuth && ChronoAuth.sesionValida();
-      if (sesionEmail) {
-        cuerpo.appendChild(linea("Correo", sesionEmail.user.email));
-        var nota = document.createElement("p"); nota.className = "tienda-desc";
-        nota.textContent = "Tus pedidos se vinculan a tu cuenta de GitHub. Inicia sesión con GitHub para verlos.";
-        cuerpo.appendChild(nota);
-        cuerpo.appendChild(boton("Cerrar sesión", function () { ChronoAuth.salir().then(function () { render(); }); }));
-        return;
-      }
       var p = document.createElement("p"); p.className = "tienda-intro";
       p.textContent = "No has iniciado sesión. Inicia sesión para ver tus datos y tus pedidos.";
       cuerpo.appendChild(p);
@@ -105,7 +96,7 @@
       cuerpo.appendChild(linea("Proveedor", "GitHub"));
       cuerpo.appendChild(linea("Usuario", d.login));
       cuerpo.appendChild(linea("ID", String(d.id)));
-      cuerpo.appendChild(boton("Cerrar sesión", function () { S.cerrar(); render(); }));
+      cuerpo.appendChild(boton("Cerrar sesión", function () { S.cerrar(); if (window.ChronoAuth) { ChronoAuth.salir().then(function () { render(); }); } else { render(); } }));
       var caja = document.createElement("div");
       cuerpo.appendChild(caja);
       listaPedidos(caja);

@@ -132,4 +132,5 @@
     sesionValida: sesionValida,
     procesarHash: procesarHash
   };
+  sesionFresca();
 })();

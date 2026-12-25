@@ -12,7 +12,14 @@
 
   window.ChronoSesion = {
     servidor: SERVIDOR,
-    token: function () { try { return localStorage.getItem(KEY); } catch (e) { return null; } },
+    token: function () {
+      try {
+        var t = localStorage.getItem(KEY);
+        if (t) return t;
+        var a = JSON.parse(localStorage.getItem("chronocode-auth") || "null");
+        return (a && a.access_token) ? a.access_token : null;
+      } catch (e) { return null; }
+    },
     cerrar: function () { try { localStorage.removeItem(KEY); } catch (e) {} },
     cabeceras: function () {
       var t = this.token();
