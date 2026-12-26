@@ -133,18 +133,21 @@
       ]
     },
     {
-      titulo: "Servicios externos (MCP)",
+      titulo: "Servicios MCP de lectura y escritura",
       bloques: [
-        ["p", "ChronoCode puede usar herramientas de servicios externos mediante el estándar MCP. Hoy hay tres servicios:"],
+        ["p", "ChronoCode conecta servicios externos mediante el estándar MCP. Los servicios pueden leer y también escribir."],
         ["ul", [
-          "filesystem: leer y gestionar archivos de la carpeta actual. No necesita clave.",
-          "github: repositorios, issues, pull requests y más. Necesita tu GITHUB_TOKEN.",
+          "Lectura (listar, buscar, consultar): se ejecuta directamente, sin preguntar.",
+          "Escritura (crear, modificar, borrar o enviar algo): ChronoCode muestra el nombre de la acción y todos sus datos, y se ejecuta solo si respondes s. Con N no pasa nada.",
+          "github: repositorios, issues, pull requests. Necesita tu token de GitHub.",
+          "filesystem: leer y escribir archivos de la carpeta actual. No necesita clave.",
           "web-search: búsqueda en internet con Brave Search. Necesita BRAVE_API_KEY."
         ]],
-        ["p", "Para conectar uno:"],
+        ["p", "Para conectar un servicio:"],
         ["pre", "/mcp iniciar github"],
-        ["p", "Después, menciónalo con @ en tu petición: @github lista mis repositorios."],
-        ["p", "Las herramientas de lectura se ejecutan sin pedir confirmación. Las de escritura (crear, modificar, borrar o enviar algo) muestran qué van a hacer y piden tu s antes de ejecutarse. Con N, no se ejecutan."]
+        ["p", "Después, menciónalo con @ en tu petición:"],
+        ["pre", "@github lista mis repositorios\n@github crea un issue de prueba en chronocode"],
+        ["p", "La primera es de lectura y se ejecuta sin preguntar. La segunda es de escritura: ChronoCode te muestra la acción y espera tu s."]
       ]
     },
     {
