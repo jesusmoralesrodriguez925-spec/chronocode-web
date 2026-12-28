@@ -108,6 +108,7 @@
           "/modelo lista PROVEEDOR: muestra los modelos disponibles para tu clave.",
           "/plan TAREA: propone un plan sin ejecutarlo.",
           "/rewind y /rewind N: deshace el último cambio, o los últimos N de la sesión actual.",
+          "/tokens y /tokens limite N: consumo de tokens y tope por sesión.",
           "/mapa: genera el mapa de clases y funciones del proyecto.",
           "/memory: muestra lo que el agente recuerda.",
           "/remember TEXTO: guarda algo en la memoria del agente.",
@@ -148,6 +149,42 @@
         ["p", "Después, menciónalo con @ en tu petición:"],
         ["pre", "@github lista mis repositorios\n@github crea un issue de prueba en chronocode"],
         ["p", "La primera es de lectura y se ejecuta sin preguntar. La segunda es de escritura: ChronoCode te muestra la acción y espera tu s."]
+      ]
+    },
+    {
+      titulo: "Consumo de tokens",
+      bloques: [
+        ["p", "ChronoCode registra el consumo real de cada petición que devuelve el proveedor, en un archivo local de tu teléfono. No se envía a ningún servidor."],
+        ["ul", [
+          "/tokens: muestra el consumo de la sesión actual y el total guardado, por proveedor.",
+          "/tokens limite N: fija un tope de tokens por sesión. Al superarlo, la siguiente petición se bloquea con un aviso.",
+          "/tokens limite 0: quita el tope.",
+          "La barra inferior muestra el contador de la sesión y se actualiza al terminar cada petición."
+        ]],
+        ["p", "El límite se comprueba después de cada respuesta: una petición en curso siempre termina."]
+      ]
+    },
+    {
+      titulo: "Modo no interactivo",
+      bloques: [
+        ["p", "Para una sola petición, sin entrar al chat:"],
+        ["pre", "chronocode -p \"lee chronocode.py y dime cuántas funciones tiene\""],
+        ["p", "Las confirmaciones de cambios siguen pidiendo tu s. Ninguna respuesta se aplica sin tu permiso."]
+      ]
+    },
+    {
+      titulo: "Benchmark reproducible",
+      bloques: [
+        ["p", "El repositorio incluye un benchmark con 5 tareas típicas de Termux, que cualquiera puede repetir. Cada tarea se ejecuta 5 veces y tiene una comprobación automática, así que el acierto no depende de opiniones."],
+        ["ul", [
+          "T1: corregir un error de sintaxis en una función.",
+          "T2: contar errores en un log y guardar el número.",
+          "T3: crear un script que sume dos números.",
+          "T4: renombrar una variable en dos archivos.",
+          "T5: convertir un CSV a JSON."
+        ]],
+        ["pre", "python3 benchmark/benchmark.py"],
+        ["p", "El resultado se guarda en benchmark/resultados.csv. Los fallos se separan en dos tipos: del agente, o de proveedor (cuota o conexión). El benchmark consume cuota de tu proveedor."]
       ]
     },
     {
