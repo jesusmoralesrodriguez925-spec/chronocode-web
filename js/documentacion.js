@@ -134,6 +134,14 @@
       ]
     },
     {
+      titulo: "Importar skills desde YouSkills",
+      bloques: [
+        ["p", "Puedes crear skills en la app YouSkills y usarlas en ChronoCode. Descarga el skill en formato .md o .txt y guárdalo en tu carpeta de descargas."],
+        ["pre", "/skills importar ~/storage/downloads/revisar-log-android.md"],
+        ["p", "ChronoCode muestra el nombre, la descripción y el contenido completo, y pide tu s antes de guardarlo. Con N, no se guarda nada."]
+      ]
+    },
+    {
       titulo: "Servicios MCP de lectura y escritura",
       bloques: [
         ["p", "ChronoCode conecta servicios externos mediante el estándar MCP. Los servicios pueden leer y también escribir."],
