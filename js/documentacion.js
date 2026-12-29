@@ -184,6 +184,7 @@
           "T5: convertir un CSV a JSON."
         ]],
         ["pre", "python3 benchmark/benchmark.py"],
+        ["p", "Resultado de referencia (diciembre de 2026, Gemini, 5 tareas × 5 repeticiones): 24 de 25 aciertos, con 0 fallos del agente. El único fallo fue de cuota del proveedor. Es una sola ejecución con un solo proveedor: repítelo en tu teléfono para comprobarlo."],
         ["p", "El resultado se guarda en benchmark/resultados.csv. Los fallos se separan en dos tipos: del agente, o de proveedor (cuota o conexión). El benchmark consume cuota de tu proveedor."]
       ]
     },
