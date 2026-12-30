@@ -65,12 +65,13 @@
   ]
 }
 </script>
+<style>.cc-chrono{color:#ffffff}.cc-code{color:#22c55e}</style>
 </head>
 <body>
 
 <header class="top">
   <div class="container">
-    <a class="marca" href="#inicio"><img src="assets/stickers/chronocode.svg" alt=""> <span class="marca-nombre">ChronoCode</span></a>
+    <a class="marca" href="#inicio"><img src="assets/stickers/chronocode.svg" alt=""> <span class="marca-nombre"><span class="cc-chrono">Chrono</span><span class="cc-code">Code</span></span></a>
     <button type="button" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span><span></span></button>
   </div>
 </header>
@@ -81,7 +82,7 @@
     <div class="container">
       <div>
         <h1>El copiloto de IA para tu <span>bolsillo</span></h1>
-        <p class="lead">ChronoCode arregla, revisa y crea cosas pequeñas desde tu teléfono. No reemplaza a tu PC, pero te ayuda cuando no la tienes a mano.</p>
+        <p class="lead"><span class="cc-chrono">Chrono</span><span class="cc-code">Code</span> arregla, revisa y crea cosas pequeñas desde tu teléfono. No reemplaza a tu PC, pero te ayuda cuando no la tienes a mano.</p>
         <div class="acciones">
           <a class="btn btn-primario" href="#instalacion">Instalar en Termux</a>
         </div>
@@ -92,7 +93,7 @@
 
   <section class="comparativo">
   <div class="container">
-    <h2>¿Para qué sirve ChronoCode?</h2>
+    <h2>¿Para qué sirve <span class="cc-chrono">Chrono</span><span class="cc-code">Code</span>?</h2>
     <p class="subtitulo">Tareas simples y rápidas, desde el móvil.</p>
     <div class="grid">
       <div class="card"><div class="icono">⚡</div><h3>Ligero y de bolsillo</h3><p>Arreglar un script, revisar un log, crear un bot pequeño o preparar un texto mientras estás fuera.</p></div>
@@ -109,18 +110,18 @@
 
 <section id="caracteristicas">
   <div class="container">
-    <h2>¿Qué es ChronoCode?</h2>
+    <h2>¿Qué es <span class="cc-chrono">Chrono</span><span class="cc-code">Code</span>?</h2>
     <p class="subtitulo">ChronoCode es un agente de programación de código abierto que funciona en tu teléfono, desde Termux. Lo usas con tu propia API Key y sin cuentas.</p>
     <p class="subtitulo">No escribe nada sin preguntarte antes: cada cambio se muestra y espera tu confirmación. Y revisa lo que escribe antes de darlo por bueno.</p>
     <h3 class="faq-titulo">Preguntas frecuentes</h3>
     <div class="acordeon faq">
-<details><summary><span>Cualquier modelo</span><span class="mas">+</span></summary><div class="cuerpo"><p>Usa tu propia API Key, sin cuentas ni servidores propios. Gemini y Groq están probados; OpenRouter, OpenAI, DeepSeek, Mistral, Perplexity, Grok, Hugging Face, Meta AI y Anthropic están soportados.</p><p>Si un proveedor falla, ChronoCode pasa al siguiente y te dice el motivo.</p></div></details>
+<details><summary><span>Cualquier modelo</span><span class="mas">+</span></summary><div class="cuerpo"><p>Usa tu propia API Key, sin cuentas ni servidores propios. Gemini y Groq están probados; OpenRouter, OpenAI, DeepSeek, Mistral, Perplexity, Grok, Hugging Face, Meta AI y Anthropic están soportados.</p><p>Si un proveedor falla, <span class="cc-chrono">Chrono</span><span class="cc-code">Code</span> pasa al siguiente y te dice el motivo.</p></div></details>
 <details><summary><span>Cualquier dispositivo</span><span class="mas">+</span></summary><div class="cuerpo"><p>Pensado para Termux en Android, con instalación en dos comandos (<code>install.sh</code>). Reintenta automáticamente cuando la red móvil se corta.</p><p class="limite">Solo Termux en Android. Windows, macOS y Linux no están soportados.</p></div></details>
 <details><summary><span>Memoria</span><span class="mas">+</span></summary><div class="cuerpo"><p>Guarda lo que le pidas recordar con <code>/remember</code> y lo consulta en las siguientes conversaciones. Todo queda en un archivo local, <code>Chrono.md</code>.</p></div></details>
 <details><summary><span>Servidores MCP</span><span class="mas">+</span></summary><div class="cuerpo"><p>Tres servicios listos para usar: <code>filesystem</code>, <code>github</code> y <code>web-search</code>. Conéctalos con <code>/mcp iniciar NOMBRE</code>.</p><p>El agente solo usa las herramientas de lectura de GitHub. Menciónalo con <code>@github</code> en tu petición.</p></div></details>
 <details><summary><span>Skills propios</span><span class="mas">+</span></summary><div class="cuerpo"><p>Escribe tus reglas en un archivo de texto con <code>/skills nuevo NOMBRE</code>. El agente las carga cuando la tarea lo pide.</p><p>Los skills son instrucciones en texto: nunca ejecutan código.</p></div></details>
 <details><summary><span>Comandos de terminal</span><span class="mas">+</span></summary><div class="cuerpo"><p>Escribe <code>!</code> seguido de un comando y se ejecuta directo en Termux (<code>!ls</code>, <code>!git status</code>). Los comandos peligrosos están bloqueados.</p></div></details>
-<details><summary><span>Permisos y confirmación</span><span class="mas">+</span></summary><div class="cuerpo"><p>Nada se escribe ni se borra sin tu <code>s</code>. Puedes confirmar cada archivo por separado, o agrupar todos los cambios de una petición con <code>CHRONO_CONFIRMAR_AGRUPADA=1</code>.</p><p>Si tu mensaje contiene una clave, ChronoCode pregunta antes de enviarlo al modelo.</p></div></details>
+<details><summary><span>Permisos y confirmación</span><span class="mas">+</span></summary><div class="cuerpo"><p>Nada se escribe ni se borra sin tu <code>s</code>. Puedes confirmar cada archivo por separado, o agrupar todos los cambios de una petición con <code>CHRONO_CONFIRMAR_AGRUPADA=1</code>.</p><p>Si tu mensaje contiene una clave, <span class="cc-chrono">Chrono</span><span class="cc-code">Code</span> pregunta antes de enviarlo al modelo.</p></div></details>
 <details><summary><span>Verificación de código</span><span class="mas">+</span></summary><div class="cuerpo"><p>Cada archivo Python que se guarda se revisa: ✓ si está bien, ✗ si tiene un error. Al terminar la petición se revisan de nuevo los archivos que cambiaron.</p></div></details>
 <details><summary><span>Deshacer cambios</span><span class="mas">+</span></summary><div class="cuerpo"><p><code>/rewind</code> deshace el último cambio. <code>/rewind N</code> deshace las últimas N acciones de la sesión actual.</p><p>Cada acción queda anotada con fecha en <code>~/.chronocode/acciones.log</code>.</p></div></details>
 <details><summary><span>Claves seguras</span><span class="mas">+</span></summary><div class="cuerpo"><p>Añade o borra tu clave con <code>/key add NOMBRE CLAVE</code> y <code>/key del NOMBRE</code>. Se guarda en tu <code>.env</code> local, nunca en la web.</p></div></details>
@@ -159,7 +160,7 @@ ejecuta las pruebas y, si fallan, corrige el código
 
   <section id="evidencias" class="evidencias">
   <div class="container">
-    <h2>Qué tan bueno es ChronoCode</h2>
+    <h2>Qué tan bueno es <span class="cc-chrono">Chrono</span><span class="cc-code">Code</span></h2>
     <p class="subtitulo">Seis tareas reales, medidas a mano en un teléfono Android con Termux, con Gemini como proveedor. Cada resultado se comprobó fuera del agente.</p>
 
     <div class="scroll">
@@ -243,11 +244,11 @@ ejecuta las pruebas y, si fallan, corrige el código
         <svg viewBox="0 0 24 24" width="56" height="56"><path fill="#facc15" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
       </div>
       <div class="estrella-texto">
-        <h2>Apoya ChronoCode con una estrella</h2>
+        <h2>Apoya <span class="cc-chrono">Chrono</span><span class="cc-code">Code</span> con una estrella</h2>
         <p>Una estrella en GitHub no cuesta nada y ayuda a que más personas encuentren el proyecto y confíen en él.</p>
         <ul>
           <li>Es gratis y toma un segundo.</li>
-          <li>Ayuda a que ChronoCode llegue a quienes programan desde el móvil.</li>
+          <li>Ayuda a que <span class="cc-chrono">Chrono</span><span class="cc-code">Code</span> llegue a quienes programan desde el móvil.</li>
           <li>Es la forma más directa de decirnos que te sirve.</li>
         </ul>
         <div class="estrella-acciones">
@@ -268,7 +269,7 @@ ejecuta las pruebas y, si fallan, corrige el código
     <p class="subtitulo">Lo que dicen medios, personas y empresas sobre ChronoCode.</p>
     <article class="resena-card fija">
       <strong>UNDERCODE NEWS · 4 de diciembre de 2026</strong>
-      <p>Presenta ChronoCode 2.0 como un agente de código abierto que lleva el desarrollo asistido por IA a Android a través de Termux, con soporte para varios proveedores (BYOK). Señala como limitación actual que las herramientas MCP que recibe el modelo son de lectura, sin operaciones de escritura.</p>
+      <p>Presenta <span class="cc-chrono">Chrono</span><span class="cc-code">Code</span> 2.0 como un agente de código abierto que lleva el desarrollo asistido por IA a Android a través de Termux, con soporte para varios proveedores (BYOK). Señala como limitación actual que las herramientas MCP que recibe el modelo son de lectura, sin operaciones de escritura.</p>
       <a href="https://undercodenews.com/chronocode-20-brings-an-open-source-ai-coding-agent-to-android-termux-with-mcp-automatic-repairs-and-byok-support-video/" target="_blank" rel="noopener">Leer el artículo</a>
     </article>
     <article class="resena-card fija">
@@ -292,7 +293,7 @@ ejecuta las pruebas y, si fallan, corrige el código
 </section>
 <footer>
   <div class="container">
-    <span>© 2026 ChronoCode · Licencia MIT</span>
+    <span>© 2026 <span class="cc-chrono">Chrono</span><span class="cc-code">Code</span> · Licencia MIT</span>
     <nav>
       <a href="legal/politica-privacidad.html" target="_blank" rel="noopener">Privacidad</a>
       <a href="legal/terminos-uso.html" target="_blank" rel="noopener">Términos</a>
