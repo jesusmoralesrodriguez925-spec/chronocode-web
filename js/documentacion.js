@@ -30,6 +30,7 @@
           "Las acciones que cambian algo te piden confirmación. Ves el cambio exacto y solo se aplica con tu s.",
           "Cada archivo Python que se escribe se revisa de inmediato. Si tiene un error, el agente intenta corregirlo, hasta tres veces.",
           "Al terminar la petición, se revisan otra vez los archivos que cambiaron.",
+          "Si pediste renombrar algo, comprueba que el nombre viejo ya no aparece en los archivos editados. Si queda alguno, pide al modelo que lo termine una vez y, si sigue, te avisa con el archivo y la línea.",
           "Si el texto final afirma un cambio que ninguna herramienta confirmó, el agente lo señala al final.",
           "Cada acción queda anotada con fecha, y puedes deshacerla con /rewind."
         ]]
@@ -52,7 +53,9 @@
         ["pre", "/key add GEMINI_API_KEY TU_CLAVE\n/key del GEMINI_API_KEY"],
         ["p", "Para ver los modelos que tu clave puede usar, consulta la lista oficial de cada proveedor:"],
         ["pre", "/modelo lista gemini"],
-        ["p", "Un modelo más grande suele dar mejores resultados, pero consume más cuota de tu clave. Si un proveedor no responde, ChronoCode pasa al siguiente que tengas configurado y te dice el motivo."],
+        ["p", "Para elegir otro modelo de ese proveedor, usa /modelo usar. La elección se guarda en ~/.chronocode/config.json y se mantiene en las siguientes sesiones. Con predeterminado vuelves al modelo de fábrica:"],
+        ["pre", "/modelo usar groq openai/gpt-oss-20b\n/modelo usar groq predeterminado"],
+        ["p", "Un modelo más grande suele dar mejores resultados, pero consume más cuota de tu clave. Si el proveedor pide esperar por el límite de uso (error 429) un minuto o menos, ChronoCode espera y reintenta. Si el modelo genera mal una llamada a herramienta (error tool_use_failed de Groq), repite la petición hasta 2 veces. Si aun así no responde, pasa al siguiente proveedor que tengas configurado y te dice el motivo, con el código HTTP del error."],
         ["ul", [
           "Probados con clave real: Gemini, Groq, OpenAI y Meta AI.",
           "Soportados y pendientes de prueba: Anthropic, OpenRouter, Mistral AI, Perplexity, Grok (xAI), DeepSeek y Hugging Face."
@@ -106,6 +109,7 @@
           "/exit: sale de ChronoCode.",
           "/key add NOMBRE CLAVE y /key del NOMBRE: añade o borra una clave.",
           "/modelo lista PROVEEDOR: muestra los modelos disponibles para tu clave.",
+          "/modelo usar PROVEEDOR MODELO: elige el modelo de ese proveedor y lo guarda. /modelo usar PROVEEDOR predeterminado vuelve al de fábrica.",
           "/plan TAREA: propone un plan sin ejecutarlo.",
           "/rewind y /rewind N: deshace el último cambio, o los últimos N de la sesión actual.",
           "/tokens y /tokens limite N: consumo de tokens y tope por sesión.",
