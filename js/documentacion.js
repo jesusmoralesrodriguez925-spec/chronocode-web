@@ -113,6 +113,7 @@
           "/memory: muestra lo que el agente recuerda.",
           "/remember TEXTO: guarda algo en la memoria del agente.",
           "/skills: lista tus skills. /skills nuevo NOMBRE y /skills editar NOMBRE los crean o los cambian dentro del chat.",
+          "/skills borrar NOMBRE: borra un skill. Antes pide tu s, y solo borra skills de su carpeta.",
           "/comando lista, /comando nuevo NOMBRE y /comando borrar NOMBRE: gestiona tus comandos personalizados.",
           "/mcp: muestra los servicios externos y su estado. /mcp iniciar NOMBRE los conecta.",
           "/diff: muestra los cambios de git del proyecto.",
@@ -138,6 +139,7 @@
       bloques: [
         ["p", "Puedes crear skills en la app YouSkills y usarlas en ChronoCode. Descarga el skill en formato .md o .txt y guárdalo en tu carpeta de descargas."],
         ["pre", "/skills importar ~/storage/downloads/revisar-log-android.md"],
+        ["p", "Para borrar un skill, usa /skills borrar NOMBRE. Antes de borrarlo, ChronoCode pide tu s."],
         ["p", "ChronoCode muestra el nombre, la descripción y el contenido completo, y pide tu s antes de guardarlo. Con N, no se guarda nada."]
       ]
     },
