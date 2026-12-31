@@ -221,6 +221,31 @@
       ]
     },
     {
+      titulo: "Generador de skills (YouSkills)",
+      bloques: [
+        ["p", "YouSkills es el generador de skills de ChronoCode. Describes una tarea en lenguaje natural y te devuelve las instrucciones listas para usar, en formato .md o .txt."],
+        ["ul", [
+          "Inicia sesión con tu correo y guarda los skills en tu cuenta.",
+          "Descárgalos en .md o .txt, o elimínalos cuando quieras.",
+          "Para usarlos en el agente, impórtalos con /skills importar."
+        ]],
+        ["p", "Abre el generador desde el menú [5] de esta web."]
+      ]
+    },
+    {
+      titulo: "Cuenta, planes y pagos",
+      bloques: [
+        ["p", "El plan Free permite 3 skills generadas al día y hasta 5 guardadas. El plan Pro quita esos límites."],
+        ["ul", [
+          "Pro cuesta 5 USDT al mes, pagados por la red BNB Smart Chain (BEP20) a la dirección que muestra la app.",
+          "El monto es exacto: incluye centésimas que identifican tu pago. Envía ese monto, no otro.",
+          "Pulsa Verificar pago para revisar la blockchain. Si aún no has enviado el pago, la app te lo indica.",
+          "Mientras el pago está pendiente, puedes pulsar Cancelar pago y tu cuenta vuelve a Free sin cobros.",
+          "Tres días antes del vencimiento aparece el aviso de renovación."
+        ]],
+        ["p", "Los términos completos, con renovación, cancelación y reembolsos, están en la web antes de pagar."]
+      ]
+    },    {
       titulo: "Límites conocidos",
       bloques: [
         ["ul", [
