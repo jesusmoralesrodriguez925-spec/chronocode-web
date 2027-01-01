@@ -119,7 +119,7 @@
           "/skills: lista tus skills. /skills nuevo NOMBRE y /skills editar NOMBRE los crean o los cambian dentro del chat.",
           "/skills borrar NOMBRE: borra un skill. Antes pide tu s, y solo borra skills de su carpeta.",
           "/comando lista, /comando nuevo NOMBRE y /comando borrar NOMBRE: gestiona tus comandos personalizados.",
-          "/mcp: muestra los servicios externos y su estado. /mcp iniciar NOMBRE los conecta.",
+          "/mcp: muestra los servicios y su estado. /mcp iniciar NOMBRE los conecta; /mcp desconectar NOMBRE los desconecta.",
           "/diff: muestra los cambios de git del proyecto.",
           "/file RUTA: carga un archivo en la conversación.",
           "!COMANDO: ejecuta un comando directamente en Termux, sin pasar por el modelo. Por ejemplo !git status o !tail -20 registro.log. Con !cd RUTA cambias la carpeta donde se ejecutan los comandos con !."
@@ -159,7 +159,9 @@
           "web-search: búsqueda en internet con Brave Search. Necesita BRAVE_API_KEY."
         ]],
         ["p", "Para conectar un servicio:"],
-        ["pre", "/mcp iniciar github"],
+        ["p", "Al conectar un servicio por primera vez, ChronoCode te pide lo necesario y lo guarda en .env sin que edites nada. Para web-search te muestra cómo conseguir una API key de Brave Search, la pides sin mostrarla y la guardas en el momento."],
+        ["pre", "/mcp iniciar web-search\n/mcp desconectar web-search"],
+        ["p", "Una vez conectado, el servicio se conecta solo cada vez que abres ChronoCode. filesystem y web-search se instalan una sola vez en tu carpeta de ChronoCode."],
         ["p", "Después, menciónalo con @ en tu petición:"],
         ["pre", "@github lista mis repositorios\n@github crea un issue de prueba en chronocode"],
         ["p", "La primera es de lectura y se ejecuta sin preguntar. La segunda es de escritura: ChronoCode te muestra la acción y espera tu s."]
