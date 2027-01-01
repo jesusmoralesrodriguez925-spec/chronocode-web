@@ -114,7 +114,7 @@
           "/rewind y /rewind N: deshace el último cambio, o los últimos N de la sesión actual.",
           "/tokens y /tokens limite N: consumo de tokens y tope por sesión.",
           "/mapa: genera el mapa de clases y funciones del proyecto.",
-          "/memory: muestra lo que el agente recuerda.",
+          "/memory: muestra tu memoria con su ruta y la fecha del último cambio. /remember TEXTO guarda una línea nueva.",
           "/remember TEXTO: guarda algo en la memoria del agente.",
           "/skills: lista tus skills. /skills nuevo NOMBRE y /skills editar NOMBRE los crean o los cambian dentro del chat.",
           "/skills borrar NOMBRE: borra un skill. Antes pide tu s, y solo borra skills de su carpeta.",
