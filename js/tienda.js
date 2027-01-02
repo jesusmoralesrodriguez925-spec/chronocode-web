@@ -221,7 +221,7 @@
     }).then(function (cfg) {
       clearTimeout(timer);
       intro.textContent = "Stickers originales de ChronoCode, a " + Number(cfg.unidad).toFixed(2) +
-        " USDT la unidad. Desde " + cfg.desde + " stickers, un " + (Number(cfg.descuento) * 100) + " % menos.";
+        " USDT la unidad.";
       cfg.productos.forEach(function (p) { grid.appendChild(tarjeta(p, cfg, sesionActiva)); });
       grid.querySelectorAll("input[type=range]").forEach(function (r) { r.value = "1"; r.dispatchEvent(new Event("input")); });
     }).catch(function () {
