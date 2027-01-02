@@ -116,6 +116,8 @@
           "/mapa: genera el mapa de clases y funciones del proyecto.",
           "/memory: muestra tu memoria con su ruta y la fecha del último cambio. /remember TEXTO guarda una línea nueva.",
           "/remember TEXTO: guarda algo en la memoria del agente.",
+          "/memory borrar: lista tus recuerdos. /memory borrar N borra el número N, pidiendo tu s.",
+          "/init: crea CHRONO.md en la carpeta del proyecto, con un resumen de su estructura. Pide tu s.",
           "/skills: lista tus skills. /skills nuevo NOMBRE y /skills editar NOMBRE los crean o los cambian dentro del chat.",
           "/skills borrar NOMBRE: borra un skill. Antes pide tu s, y solo borra skills de su carpeta.",
           "/comando lista, /comando nuevo NOMBRE y /comando borrar NOMBRE: gestiona tus comandos personalizados.",
@@ -123,6 +125,19 @@
           "/diff: muestra los cambios de git del proyecto.",
           "/file RUTA: carga un archivo en la conversación.",
           "!COMANDO: ejecuta un comando directamente en Termux, sin pasar por el modelo. Por ejemplo !git status o !tail -20 registro.log. Con !cd RUTA cambias la carpeta donde se ejecutan los comandos con !."
+        ]]
+      ]
+    },
+    {
+      titulo: "Memoria y acceso a archivos",
+      bloques: [
+        ["p", "El agente tiene dos memorias que se usan juntas en cada petición. La personal, ~/Chrono.md, guarda tus preferencias y datos que debe recordar siempre. La del proyecto, CHRONO.md, es un resumen de la carpeta de trabajo que se crea con /init."],
+        ["ul", [
+          "/remember TEXTO guarda un recuerdo; /memory lo muestra con su ruta y la fecha del último cambio.",
+          "/memory borrar lista los recuerdos; /memory borrar N borra uno, pidiendo tu s.",
+          "/init revisa la estructura, los tipos de archivo, si hay pruebas y el inicio del README. No copia contenido de otros sitios.",
+          "El agente puede leer cualquier carpeta de tu teléfono. Escribir o borrar también, pero cada cambio pide tu s y queda copia para deshacerlo con /rewind.",
+          "Siempre quedan bloqueados los archivos con claves (.env, claves privadas), .ssh, los repositorios .git y los comandos peligrosos."
         ]]
       ]
     },
